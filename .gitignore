@@ -1,28 +1,88 @@
-# Environment variables
+
+# ==========================================
+# ENVIRONMENT VARIABLES & SECRETS
+# ==========================================
+
 .env
 .env.*
 !.env.example
+!**/.env.example
 
-# Python virtual environments
+# Neon local environment files
+.env.local
+.env.*.local
+
+# ==========================================
+# PYTHON VIRTUAL ENVIRONMENTS
+# ==========================================
+
 .venv/
 venv/
+env/
 
-# Python cache
+# ==========================================
+# PYTHON CACHE FILES
+# ==========================================
+
 __pycache__/
 *.py[cod]
+*$py.class
 
-# Database files
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ==========================================
+# DATABASE FILES
+# ==========================================
+
 *.db
 *.sqlite
 *.sqlite3
 
-# Uploaded user files
+# ==========================================
+# USER UPLOADS
+# ==========================================
+
 backend/uploads/*
 !backend/uploads/.gitkeep
 
-# Database backups
-backend/backup/
+# ==========================================
+# DATABASE BACKUPS
+# ==========================================
 
-# System files
+backend/backup/*
+!backend/backup/.gitkeep
+
+# ==========================================
+# VERCEL
+# ==========================================
+
+.vercel/
+
+# ==========================================
+# NODE.JS
+# ==========================================
+
+node_modules/
+
+# ==========================================
+# LOG FILES
+# ==========================================
+
+*.log
+
+# ==========================================
+# SYSTEM FILES
+# ==========================================
+
 .DS_Store
 Thumbs.db
+Desktop.ini
+ # Neon credentials and local configuration
+.env.local
+.env.*.local
+.neon
+
+# Keep generated backups out of GitHub
+backend/backup/
