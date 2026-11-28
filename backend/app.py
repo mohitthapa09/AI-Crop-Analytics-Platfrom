@@ -1,7 +1,5 @@
 
-import os
 import sys
-import runpy
 
 from datetime import timedelta
 from pathlib import Path
@@ -40,13 +38,9 @@ from werkzeug.exceptions import HTTPException
 # =========================================================
 
 from config import Config
-
 from database import init_db
 
-from models import (
-    get_soil_types,
-    soil_stats
-)
+from models import soil_stats
 
 from routes.analytics import analytics_bp
 from routes.auth import auth_bp
@@ -84,121 +78,6 @@ AUTH_PAGES = {
 }
 
 FRONTEND_DIR = Config.FRONTEND_DIR
-
-
-# =========================================================
-# VERCEL DATASET IMPORT
-# =========================================================
-
-def ensure_vercel_dataset(app):
-    """
-    Import the included India Soil Dataset into a fresh
-    temporary SQLite database on Vercel.
-
-    This runs only when:
-    1. The application is running on Vercel.
-    2. The database contains no soil records.
-    3. The Excel dataset and importer are available.
-
-    Local development continues using its existing database.
-    """
-
-    if not Config.IS_VERCEL:
-        return
-
-    try:
-
-        # -------------------------------------------------
-        # CHECK EXISTING DATA
-        # -------------------------------------------------
-
-        stats = soil_stats()
-
-        if stats.get("total_records", 0) > 0:
-
-            app.logger.info(
-                "Vercel SQLite database already contains "
-                "%s soil records.",
-                stats["total_records"]
-            )
-
-            return
-
-        # -------------------------------------------------
-        # LOCATE DATASET AND IMPORTER
-        # -------------------------------------------------
-
-        dataset_path = Path(Config.DATASET_PATH)
-
-        importer_path = (
-            BACKEND_DIR.parent
-            / "scripts"
-            / "import_dataset.py"
-        )
-
-        if not dataset_path.is_file():
-
-            app.logger.warning(
-                "India Soil Dataset not found: %s",
-                dataset_path
-            )
-
-            return
-
-        if not importer_path.is_file():
-
-            app.logger.warning(
-                "Dataset importer not found: %s",
-                importer_path
-            )
-
-            return
-
-        # -------------------------------------------------
-        # RUN EXISTING DATASET IMPORTER
-        # -------------------------------------------------
-
-        app.logger.info(
-            "Importing India Soil Dataset into "
-            "the temporary Vercel database."
-        )
-
-        original_argv = sys.argv[:]
-
-        try:
-
-            # Ensure the importer uses Config.DATASET_PATH
-            # instead of an unrelated runtime argument.
-            sys.argv = [str(importer_path)]
-
-            runpy.run_path(
-                str(importer_path),
-                run_name="__main__"
-            )
-
-        finally:
-
-            # Restore original process arguments.
-            sys.argv = original_argv
-
-        # -------------------------------------------------
-        # VERIFY IMPORT
-        # -------------------------------------------------
-
-        updated_stats = soil_stats()
-
-        app.logger.info(
-            "Dataset import completed. Total soil records: %s",
-            updated_stats.get("total_records", 0)
-        )
-
-    except Exception:
-
-        # Do not prevent the health endpoint or login page
-        # from starting if dataset import fails.
-        app.logger.exception(
-            "Automatic Vercel soil dataset import failed."
-        )
 
 
 # =========================================================
@@ -250,28 +129,31 @@ def create_app():
         ),
 
         MAX_CONTENT_LENGTH=Config.MAX_CONTENT_LENGTH
+
     )
 
     # -----------------------------------------------------
     # DATABASE INITIALIZATION
     # -----------------------------------------------------
 
-    try:
+    if Config.IS_VERCEL:
 
+        # Production uses the already-created Neon schema.
+        # Do not run CREATE TABLE / CREATE INDEX statements
+        # every time a Vercel serverless instance starts.
+
+        app.logger.info(
+            "Using existing Neon PostgreSQL production schema."
+        )
+
+    else:
+
+        # Keep automatic initialization for local development.
         init_db()
 
         app.logger.info(
-            "Database initialized successfully: %s",
-            Config.DB_PATH
+            "Local database initialized successfully."
         )
-
-    except Exception:
-
-        app.logger.exception(
-            "Database initialization failed."
-        )
-
-        raise
 
     # -----------------------------------------------------
     # CREATE UPLOAD DIRECTORY
@@ -291,12 +173,6 @@ def create_app():
         )
 
         raise
-
-    # -----------------------------------------------------
-    # AUTOMATIC SOIL DATASET IMPORT ON VERCEL
-    # -----------------------------------------------------
-
-    ensure_vercel_dataset(app)
 
     # -----------------------------------------------------
     # CORS CONFIGURATION
@@ -343,9 +219,10 @@ def create_app():
     @app.get("/api/public/overview")
     def public_overview():
 
+        # One database query retrieves all dashboard statistics.
         stats = soil_stats()
 
-        return jsonify({
+        response = jsonify({
 
             "success": True,
 
@@ -357,9 +234,7 @@ def create_app():
 
                 "total_cities": stats["total_cities"],
 
-                "total_soil_types": len(
-                    get_soil_types()
-                ),
+                "total_soil_types": stats["total_soil_types"],
 
                 "ai_configured": bool(
                     Config.OPENROUTER_API_KEY
@@ -370,6 +245,18 @@ def create_app():
             }
 
         })
+
+        # This endpoint contains public dataset statistics only.
+        # Cache at Vercel's CDN for five minutes.
+        # Allow stale data while Vercel refreshes the response.
+
+        response.headers["Cache-Control"] = (
+            "public, max-age=60, "
+            "s-maxage=300, "
+            "stale-while-revalidate=600"
+        )
+
+        return response
 
     # =====================================================
     # HEALTH CHECK
@@ -403,7 +290,6 @@ def create_app():
     @app.get("/")
     def home():
 
-        # Check actual user authentication.
         user = current_user()
 
         if user:
@@ -468,6 +354,7 @@ def create_app():
             FRONTEND_DIR / filename
         ).resolve()
 
+        # Prevent access outside the frontend directory.
         try:
 
             target.relative_to(
@@ -504,10 +391,23 @@ def create_app():
     # =====================================================
 
     @app.after_request
-    def no_store(resp):
+    def response_cache_control(resp):
 
-        # Avoid cached protected pages after logout.
+        # Public dashboard overview is safe to cache.
         if (
+            request.path == "/api/public/overview"
+            and request.method == "GET"
+        ):
+
+            resp.headers["Cache-Control"] = (
+                "public, max-age=60, "
+                "s-maxage=300, "
+                "stale-while-revalidate=600"
+            )
+
+        # Do not cache personal information, authenticated
+        # API responses, or protected HTML pages.
+        elif (
             resp.mimetype == "text/html"
             or request.path.startswith("/api/")
         ):
