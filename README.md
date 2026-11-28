@@ -1,106 +1,77 @@
-https://mohitthapa09.github.io/AI-Crop-Analytics-Platfrom/
+# AgriVision-AI
 
-# AgriVision Backend
+AgriVision-AI is a Flask + SQLite agricultural intelligence dashboard for exploring the included India Soil Dataset, searching location-level soil profiles, analyzing soil sample images with a server-side AI vision API, keeping scan/search history, viewing dataset-grounded analytics, and generating marketplace listings.
 
-A real backend + database for the AI Crop Analytics frontend, replacing the
-old `localStorage`-only version of `app.js`. Built with **Flask** and
-**SQLite** so it runs anywhere with just Python — no external database
-server, and no npm packages to install.
+## Quick start (Windows)
 
-## What it does
+1. Put the dataset at `data\India_Soil_Dataset.xlsx`.
+2. Create a virtual environment and install dependencies:
+   `python -m pip install -r backend\requirements.txt`
+3. Copy `backend/.env.example` to `backend/.env` and set:
+   `OPENROUTER_API_KEY=your_key_here`
+   `SECRET_KEY=use-a-long-random-value`
+4. Start the app from the project root:
+   `python backend\app.py`
+5. Open:
+   `http://127.0.0.1:5000/login`
+6. Import the dataset once if the database is empty:
+   `python scripts\import_dataset.py`
 
-- **Auth**: real user accounts (hashed passwords, JWT tokens) instead of
-  users saved in the browser's localStorage.
-- **Database**: your three CSVs (`crop_yield.csv`, `state_soil_data.csv`,
-  `state_weather_data_1997_2020.csv`) are loaded into SQLite tables and
-  actually queried — the yield forecast is a real historical average for
-  that crop/state, not a made-up number.
-- **Scan history**: saved server-side per user, in the database, instead of
-  the last 20 entries in localStorage.
 
-## Setup
+## Image quality and automatic backups
 
-```bash
-cd backend
-python -m venv venv && source venv/bin/activate   # optional but recommended
-pip install -r requirements.txt
-python init_db.py     # builds agrivision.db from the CSVs in data/
-python app.py          # starts the API on http://localhost:5000
-```
+- Each scan upload is checked with OpenCV Laplacian-variance sharpness scoring before the OpenRouter request. The response includes `image_quality.blur_detected`, `image_quality.enhancement_applied`, `image_quality.blur_score`, and the threshold used.
+- Images classified as blurry are automatically denoised, contrast-adjusted with CLAHE, and sharpened before AI analysis. The enhanced image is stored with the scan. No second upload is required.
+- Every committed mutation through `backend/database.py`'s `execute()` triggers a SQLite snapshot and Excel exports. The dataset importer also triggers a backup after its bulk upsert. Backups are written to `backend/backup/`: `database_backup_YYYY_MM_DD.db`, `users_backup.xlsx`, `soil_dataset_backup.xlsx`, `scan_history_backup.xlsx`, `prediction_results_backup.xlsx`, and `search_history_backup.xlsx`.
+- Backups contain account records (password hashes, not plaintext passwords), soil dataset rows, image filenames/records, scan history, AI observations, confidence scores, recommendations, and timestamps. Keep the backup folder private.
 
-Re-run `python init_db.py` any time you replace the CSVs in `data/` — it
-rebuilds the reference tables from scratch while leaving your `users` and
-`scan_history` tables alone. Pass `--reset-all` to wipe those too.
+## Important AI-key behavior
 
-## Database schema
+The OpenRouter key is **server-side only**. It is never placed in HTML or JavaScript. The login screen shows whether the backend reports the AI key as configured, but the secret itself is never exposed to the browser.
 
-| Table            | Purpose                                                        |
-|------------------|------------------------------------------------------------------|
-| `users`          | id, name, email (unique), password_hash, created_at             |
-| `scan_history`   | one row per saved analysis, linked to `users.id`                |
-| `crop_yield`     | imported from `crop_yield.csv` — crop/year/season/state/area/production/fertilizer/pesticide/yield |
-| `state_soil`     | imported from `state_soil_data.csv` — N, P, K, pH per state      |
-| `state_weather`  | imported from `state_weather_data_1997_2020.csv` — temp/rainfall/humidity per state/year |
+## Current dashboard features
 
-## API
+- Dashboard option added to the left sidebar.
+- Database coverage cards: soil cases, states/UTs, soil types, locations and crop entries.
+- Full Farm Metadata search with state, city, crop and soil type filters.
+- Soil profile details are loaded from the local SQLite dataset.
+- Soil sample upload and AI analysis use one image at a time.
+- Camera/live-scan placeholder and weather panel removed.
+- Search history and AI scan history are stored separately and shown together in History.
+- Analytics charts use actual dataset counts for soil type, pH class and moisture class; no fabricated yield series is shown.
+- Marketplace generator creates three editable listing formats with copy/save actions.
+- Login and sign-up screens were redesigned with a modern agricultural visual style.
+- Crop reference cards include images and external reading links.
 
-All responses are JSON. Authenticated routes expect
-`Authorization: Bearer <token>`.
+## Data notes
 
-### Auth
-- `POST /api/auth/register` — `{ name, email, password }` → `{ token, user }`
-- `POST /api/auth/login` — `{ email, password }` → `{ token, user }`
-- `GET /api/auth/me` — current user (auth required)
+- The supplied database contains 155 soil-location records, 36 states/UTs and 8 soil types at the time this project was packaged.
+- Soil pH/moisture values shown for a location are dataset profile values, not live field measurements.
+- Farm size, marketplace price and contact information are user-provided.
+- AI visual analysis is limited to visual observations of the uploaded soil image.
 
-### Reference data (from the imported CSVs)
-- `GET /api/states` — list of states with soil data on file
-- `GET /api/crops` — list of distinct crops on file
-- `GET /api/soil/<state>` — N/P/K/pH for a state
-- `GET /api/weather/<state>` — latest year + trailing 5-year average
-  (or `?year=YYYY` for a specific year)
-- `GET /api/yield-stats?crop=&state=&season=` — historical avg/min/max
-  yield and fertilizer/pesticide-per-area for a crop (state/season optional)
+## Soil Intelligence upgrade
 
-### Analysis
-- `POST /api/analyze` — auth optional (saves to history only if logged in)
+Completed scans now include a dedicated **Soil Intelligence** report with:
+- image-based visual observations kept separate from regional dataset measurements;
+- regional soil profile and clear source/limitations notes;
+- crop references taken from the selected location's dataset (not invented yield scores);
+- a prioritized, cautious soil-improvement action plan; and
+- a downloadable PDF report at `/api/intelligence/<scan_id>/pdf` (authenticated).
 
-  Body:
-  ```json
-  {
-    "crop": "Rice", "state": "Assam", "country": "India", "city": "Guwahati",
-    "soilType": "Alluvial Soil", "ph": 6.2, "moisture": 52, "farmSize": 2,
-    "diagnosis": "Likely Healthy (pixel pre-scan)", "confidence": 72, "isHealthy": true
-  }
-  ```
-  `diagnosis`/`confidence`/`isHealthy` are optional — pass through whatever
-  the client-side leaf-image pixel pre-scan produced; the backend never
-  invents a disease diagnosis on its own, it only folds a supplied one into
-  the health score.
+Open the report from the **View Soil Intelligence Report** button after a scan, or use `/soil-intelligence?scan=<scan_id>`. The report page also supports browser print/save as PDF.
 
-  The response's `dataBasis` field lists exactly which real records (soil
-  reference, weather average, historical yield) fed into the numbers, so
-  it's clear when a figure is a genuine historical average vs. a fallback
-  estimate (used only when a crop/state has no records at all).
+### Configure your private environment
 
-### History (auth required)
-- `GET /api/history` — the logged-in user's last 50 scans
-- `DELETE /api/history/<id>` — delete one of their scans
+The distributed ZIP intentionally does not include `backend/.env` or API secrets. Copy `backend/.env.example` to `backend/.env`, then add your own OpenRouter API key and a strong Flask `SECRET_KEY`. Never share the `.env` file or commit it to Git.
 
-## Wiring up the existing frontend
 
-`app.js` currently does auth and analysis entirely client-side
-(`getLocalUsers`, `generateLiveResults`, etc.). To point it at this backend,
-the main changes are:
-1. Replace the `localStorage`-based `handleLogin`/`handleRegister`/`handleLogout`
-   with `fetch()` calls to `/api/auth/*`, storing the returned `token`
-   (e.g. in `localStorage` under a new key, just for the token — not the
-   user database itself) and sending it as `Authorization: Bearer <token>`
-   on later requests.
-2. Replace `generateLiveResults()`'s local formula with a `fetch('/api/analyze', {...})`
-   call, still doing the pixel-scan/geolocation bits client-side and passing
-   their results in the request body.
-3. Replace `getLocalScanHistory()`/`addLocalScanHistory()` with
-   `GET /api/history` calls.
+## Soil Intelligence upgrade (expanded)
+The Soil Intelligence report now includes:
+- ranked crop screening with an explainable indicative score where broad crop pH/moisture guidance is available;
+- potential issue review that shows the evidence, interpretation and recommended field check;
+- a prioritized action plan with an explanation for each action;
+- visual pH/moisture indicators and crop-score bars on the report page;
+- a PDF report containing the executive summary, visual observations, regional dataset profile, crop screening, issue review, action plan and limitations.
 
-Happy to make those edits to `app.js` directly if you'd like — just say the
-word.
+**Important:** Crop scores are heuristic screening indices based on broad generic pH/moisture bands and regional dataset crop listings. They are not validated yield predictions or farm-specific agronomic recommendations. Image observations do not measure pH, moisture, N-P-K, salinity or organic carbon. Confirm decisions with a representative laboratory soil test and local agricultural extension advice.

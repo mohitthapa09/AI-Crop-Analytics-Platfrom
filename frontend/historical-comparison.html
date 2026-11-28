@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Historical Comparison — AgriVision-AI</title>
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <header id="navbar"></header>
+
+    <main class="container">
+        <!-- Page Heading -->
+        <h1>Historical Comparison</h1>
+
+        <!-- Error and Status Messages -->
+        <div id="msg" class="hidden"></div>
+
+        <!-- Historical Scan Comparison -->
+        <div class="card" id="wrap">
+            <p class="muted">Loading your scans…</p>
+        </div>
+    </main>
+
+    <!-- JavaScript Dependencies -->
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+
+    <script>
+        /* =========================
+           Initialize Comparison
+        ========================= */
+
+        requireAuth().then(async () => {
+            renderNavbar("historical-comparison");
+
+            try {
+                // Fetch actual saved scans from the backend.
+                const { scans } = await API.getScans();
+
+                // At least two scans are required for comparison.
+                if (!Array.isArray(scans) || scans.length < 2) {
+                    const count = Array.isArray(scans) ? scans.length : 0;
+
+                    el("wrap").innerHTML = `
+                        <div class="alert info">
+                            Not enough historical scan data.
+
+                            At least two saved scans are needed.
+                            You currently have ${count}.
+
+                            <a href="/search-scan">
+                                Run another scan →
+                            </a>
+                        </div>
+                    `;
+
+                    return;
+                }
+
+                /* =========================
+                   Table Cell Helper
+                ========================= */
+
+                const cell = (value) => {
+                    return value == null || value === ""
+                        ? "—"
+                        : esc(value);
+                };
+
+                /* =========================
+                   Historical Comparison Table
+                ========================= */
+
+                const tableRows = scans.map((scan) => `
+                    <tr>
+                        <td>
+                            ${esc(
+                                (scan.created_at || "")
+                                    .slice(0, 16)
+                                    .replace("T", " ")
+                            )}
+                        </td>
+
+                        <td>${cell(scan.state_ut)}</td>
+
+                        <td>${cell(scan.city)}</td>
+
+                        <td>
+                            ${cell(
+                                scan.soil_type || scan.profile_soil_type
+                            )}
+                        </td>
+
+                        <td>${cell(scan.profile_ph_avg)}</td>
+
+                        <td>${cell(scan.profile_moisture_avg)}</td>
+
+                        <td>
+                            ${
+                                scan.confidence == null
+                                    ? "—"
+                                    : `${Math.round(scan.confidence * 100)}%`
+                            }
+                        </td>
+                    </tr>
+                `).join("");
+
+                el("wrap").innerHTML = `
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>State / UT</th>
+                                    <th>City</th>
+                                    <th>Soil Type</th>
+                                    <th>pH (dataset avg)</th>
+                                    <th>Moisture % (dataset avg)</th>
+                                    <th>AI Confidence</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                ${tableRows}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="muted">
+                        pH and moisture columns contain dataset profile
+                        values for each scan's selected location. The
+                        dataset does not store per-scan measurements.
+
+                        Row differences reflect changes in selected
+                        state/city and scan dates.
+                    </p>
+                `;
+
+                /* =========================
+                   Oldest vs Newest Scan
+                ========================= */
+
+                // This assumes the API returns scans newest first.
+                const oldest = scans[scans.length - 1];
+                const newest = scans[0];
+
+                const oldestPH = Number(oldest.profile_ph_avg);
+                const newestPH = Number(newest.profile_ph_avg);
+
+                if (
+                    oldest.profile_ph_avg != null &&
+                    newest.profile_ph_avg != null &&
+                    Number.isFinite(oldestPH) &&
+                    Number.isFinite(newestPH)
+                ) {
+                    const difference = newestPH - oldestPH;
+
+                    el("wrap").innerHTML += `
+                        <div class="alert info">
+                            <strong>Oldest scan:</strong>
+                            pH ${esc(oldest.profile_ph_avg)}
+                            (${esc(
+                                oldest.city || oldest.state_ut || "—"
+                            )})
+
+                            ·
+
+                            <strong>Newest scan:</strong>
+                            pH ${esc(newest.profile_ph_avg)}
+                            (${esc(
+                                newest.city || newest.state_ut || "—"
+                            )})
+
+                            ·
+
+                            <strong>Δ pH:</strong>
+                            ${difference.toFixed(2)}
+
+                            <p>
+                                This represents a difference between
+                                dataset profiles across the selected
+                                locations, not a measured change in
+                                the soil over time.
+                            </p>
+                        </div>
+                    `;
+                }
+
+            } catch (error) {
+                showAlert("msg", error.message);
+            }
+        });
+    </script>
+</body>
+</html>

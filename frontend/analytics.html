@@ -1,0 +1,723 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Analytics Results — AgriVision AI</title>
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        /* =========================
+           Analytics Page Header
+        ========================= */
+
+        .analytics-page {
+            max-width: 1500px;
+        }
+
+        .analytics-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .analytics-title {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .analytics-title .back {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: #eaf7ef;
+            color: #098844;
+            font-weight: 900;
+        }
+
+        .analytics-title h1 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        .analytics-title p {
+            margin: 4px 0 0;
+            font-size: 10px;
+        }
+
+        .search-pill {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            border: 1px solid var(--border);
+            background: #fff;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 10px;
+            color: #33465d;
+            min-width: 330px;
+        }
+
+        .search-pill b {
+            color: #10213b;
+        }
+
+        /* =========================
+           Crop Hero Banner
+        ========================= */
+
+        .hero-crop {
+            position: relative;
+            overflow: hidden;
+            min-height: 150px;
+            border-radius: 16px;
+            margin-bottom: 14px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .hero-crop::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: inherit;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.16;
+            filter: saturate(0.75);
+            transform: scale(1.02);
+        }
+
+        .hero-crop::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                90deg,
+                rgba(4, 36, 26, 0.97),
+                rgba(4, 36, 26, 0.86),
+                rgba(4, 36, 26, 0.72)
+            );
+        }
+
+        .hero-crop-content {
+            position: relative;
+            z-index: 1;
+            padding: 22px;
+            color: #fff;
+            max-width: 720px;
+        }
+
+        .hero-crop-content .badge {
+            display: inline-block;
+            background: #0aa357;
+            color: #fff;
+            border: 0;
+            margin-bottom: 8px;
+        }
+
+        .hero-crop-content h2 {
+            font-size: 28px;
+            margin: 0 0 6px;
+        }
+
+        .hero-crop-content p {
+            margin: 0;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        /* =========================
+           Statistics Cards
+        ========================= */
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+        }
+
+        .metric-card {
+            min-height: 100px;
+        }
+
+        .metric-card .metric-value {
+            font-size: 24px;
+            font-weight: 900;
+            margin-top: 12px;
+        }
+
+        .metric-card .metric-sub {
+            font-size: 9px;
+        }
+
+        /* =========================
+           Main Analytics Layout
+        ========================= */
+
+        .analytics-layout {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        .filter-card {
+            align-self: start;
+            position: sticky;
+            top: 12px;
+        }
+
+        .filter-card label {
+            display: block;
+            margin-bottom: 9px;
+        }
+
+        .filter-card input,
+        .filter-card select {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .filter-actions {
+            display: grid;
+            gap: 7px;
+            margin-top: 10px;
+        }
+
+        .quick-links {
+            display: grid;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .quick-links a {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 9px;
+            color: #3f536b;
+            text-decoration: none;
+            font-size: 10px;
+            background: #fff;
+        }
+
+        .quick-links a:hover {
+            border-color: #16a34a;
+            color: #087d3d;
+        }
+
+        /* =========================
+           Charts
+        ========================= */
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr 1fr;
+            gap: 12px;
+        }
+
+        .chart-card {
+            min-height: 300px;
+        }
+
+        .chart-box {
+            height: 230px;
+        }
+
+        /* =========================
+           Soil Profile & Actions
+        ========================= */
+
+        .lower-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .profile-panel,
+        .actions-panel {
+            min-height: 290px;
+        }
+
+        .crop-profile {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 16px;
+        }
+
+        .crop-photo {
+            height: 180px;
+            border-radius: 12px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .crop-profile h2 {
+            margin: 0 0 8px;
+            font-size: 20px;
+        }
+
+        .profile-note {
+            font-size: 9px;
+        }
+
+        .actions-panel .action-list {
+            display: grid;
+            gap: 7px;
+        }
+
+        .actions-panel .action {
+            border: 1px solid #dcebe2;
+            border-radius: 9px;
+            padding: 10px;
+            background: #fbfefc;
+            font-size: 10px;
+        }
+
+        /* =========================
+           Crop Image Gallery
+        ========================= */
+
+        .gallery-mini {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .gallery-mini .crop-mini {
+            height: 92px;
+            border-radius: 10px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-mini .crop-mini::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                transparent,
+                rgba(0, 0, 0, 0.75)
+            );
+        }
+
+        .gallery-mini span {
+            position: absolute;
+            z-index: 1;
+            left: 8px;
+            bottom: 7px;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        /* =========================
+           Marketplace Generator
+        ========================= */
+
+        .market-card {
+            margin-top: 12px;
+        }
+
+        .market-form {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            align-items: end;
+        }
+
+        .market-output {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .listing {
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 12px;
+            background: #fff;
+        }
+
+        .listing h3 {
+            font-size: 11px;
+            margin: 0 0 7px;
+        }
+
+        .listing p {
+            font-size: 9px;
+            line-height: 1.5;
+            color: #607289;
+            white-space: pre-line;
+        }
+
+        .listing-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        /* =========================
+           Source Notes & Empty State
+        ========================= */
+
+        .source-note {
+            font-size: 9px;
+            color: #8796a8;
+            margin: 12px 0;
+        }
+
+        .source-note a {
+            color: #07833e;
+        }
+
+        .no-results {
+            padding: 30px;
+            text-align: center;
+            border: 1px dashed var(--border);
+            border-radius: 12px;
+            color: #7d8b9d;
+        }
+
+        /* =========================
+           Tablet Responsive Layout
+        ========================= */
+
+        @media (max-width: 1180px) {
+            .metrics {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .analytics-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-card {
+                position: static;
+            }
+
+            .charts-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .lower-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .market-output {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* =========================
+           Mobile Responsive Layout
+        ========================= */
+
+        @media (max-width: 700px) {
+            .analytics-top {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .search-pill {
+                min-width: 0;
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .metrics {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .charts-grid,
+            .crop-profile,
+            .market-form {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-mini {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation sidebar is rendered by common.js -->
+    <header id="navbar"></header>
+
+    <main class="app-main">
+        <div class="app-content analytics-page">
+
+            <!-- Page Header -->
+            <section class="analytics-top">
+                <div class="analytics-title">
+                    <a class="back" href="/search-scan" aria-label="Back to search">
+                        ←
+                    </a>
+
+                    <div>
+                        <h1>Analytics Results</h1>
+                        <p class="muted">
+                            Detailed soil, crop and farming insights based on your exact search.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="head-actions">
+                    <div class="search-pill" id="search-summary">
+                        Loading search…
+                    </div>
+
+                    <a class="btn primary" id="export-report-link" href="/export-report">
+                        ⇩ Export Report
+                    </a>
+
+                    <a class="btn" href="/search-scan">
+                        ✎ Modify Search
+                    </a>
+                </div>
+            </section>
+
+            <!-- Crop Hero Banner -->
+            <section class="hero-crop" id="crop-hero">
+                <div class="hero-crop-content">
+                    <span class="badge ok">DATASET-GROUNDED RESULT</span>
+
+                    <h2 id="hero-title">Search Result</h2>
+
+                    <p id="hero-subtitle">
+                        Loading the matching dataset records…
+                    </p>
+                </div>
+            </section>
+
+            <!-- Analytics Metrics -->
+            <section class="metrics">
+                <div class="card metric-card">
+                    <div class="metric-head">Matching soil cases</div>
+                    <div class="metric-value" id="m-records">—</div>
+                    <div class="metric-sub">records in your search</div>
+                </div>
+
+                <div class="card metric-card">
+                    <div class="metric-head">States / UTs</div>
+                    <div class="metric-value" id="m-states">—</div>
+                    <div class="metric-sub">within this result</div>
+                </div>
+
+                <div class="card metric-card">
+                    <div class="metric-head">Soil types</div>
+                    <div class="metric-value" id="m-soils">—</div>
+                    <div class="metric-sub">represented here</div>
+                </div>
+
+                <div class="card metric-card">
+                    <div class="metric-head">Locations</div>
+                    <div class="metric-value" id="m-cities">—</div>
+                    <div class="metric-sub">matching locations</div>
+                </div>
+
+                <div class="card metric-card">
+                    <div class="metric-head">Average pH</div>
+                    <div class="metric-value" id="m-ph">—</div>
+                    <div class="metric-sub">dataset average</div>
+                </div>
+
+                <div class="card metric-card">
+                    <div class="metric-head">Average moisture</div>
+                    <div class="metric-value" id="m-moisture">—</div>
+                    <div class="metric-sub">dataset average</div>
+                </div>
+            </section>
+
+            <!-- Main Analytics Layout -->
+            <div class="analytics-layout">
+
+                <!-- Search Filters -->
+                <aside class="card filter-card">
+                    <h2 class="section-title">
+                        <span class="green">⌕</span> Search Filters
+                    </h2>
+
+                    <label>
+                        State / UT
+                        <select id="f-state"></select>
+                    </label>
+
+                    <label>
+                        City
+                        <input id="f-city" placeholder="All cities">
+                    </label>
+
+                    <label>
+                        Crop / Farming Type
+                        <input id="f-crop" placeholder="All crops">
+                    </label>
+
+                    <label>
+                        Soil Type
+                        <select id="f-soil"></select>
+                    </label>
+
+                    <div class="filter-actions">
+                        <button class="btn primary" id="apply-filter">
+                            ⌕ Search &amp; Analyze
+                        </button>
+
+                        <a class="btn" href="/search-scan">
+                            Clear / New Search
+                        </a>
+                    </div>
+
+                    <div class="quick-links">
+                        <a href="/search-scan">Soil Type Library →</a>
+                        <a href="/search-scan">Crop Reference →</a>
+                        <a href="/history">Search History →</a>
+                    </div>
+                </aside>
+
+                <!-- Charts, Profile, Recommendations and Marketplace -->
+                <section>
+
+                    <!-- Charts -->
+                    <div class="charts-grid">
+                        <section class="card chart-card">
+                            <h2 class="section-title">
+                                <span class="green">◈</span>
+                                Soil Type Distribution
+                            </h2>
+
+                            <div class="chart-box">
+                                <canvas id="soil-chart"></canvas>
+                            </div>
+                        </section>
+
+                        <section class="card chart-card">
+                            <h2 class="section-title">
+                                <span class="green">▥</span>
+                                Soil pH Distribution
+                            </h2>
+
+                            <div class="chart-box">
+                                <canvas id="ph-chart"></canvas>
+                            </div>
+                        </section>
+
+                        <section class="card chart-card">
+                            <h2 class="section-title">
+                                <span class="green">◉</span>
+                                Moisture Class
+                            </h2>
+
+                            <div class="chart-box">
+                                <canvas id="moist-chart"></canvas>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- Soil Profile and Recommended Actions -->
+                    <div class="lower-grid">
+                        <section class="card profile-panel">
+                            <h2 class="section-title">
+                                <span class="green">◎</span>
+                                Soil &amp; Crop Profile
+                            </h2>
+
+                            <div id="profile">
+                                <div class="no-results">
+                                    Loading selected profile…
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="card actions-panel">
+                            <h2 class="section-title">
+                                <span class="green">✓</span>
+                                Recommended Actions
+                            </h2>
+
+                            <div id="actions" class="action-list">
+                                <div class="action">Loading guidance…</div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- Marketplace Ad Generator -->
+                    <section class="card market-card">
+                        <h2 class="section-title">
+                            <span class="green">✦</span>
+                            Marketplace Ad Generator
+                        </h2>
+
+                        <div class="muted" style="font-size: 10px; margin-bottom: 10px;">
+                            Uses the selected search details and dataset profile.
+                            It does not invent weather or yield measurements.
+                        </div>
+
+                        <div class="market-form">
+                            <label>
+                                Crop / Farming Type
+                                <input id="market-crop" placeholder="e.g. Rice">
+                            </label>
+
+                            <label>
+                                Land Size (acres)
+                                <input id="market-acres" type="number" min="0" step="any" placeholder="e.g. 5">
+                            </label>
+
+                            <label>
+                                Price / ton
+                                <input id="market-price" placeholder="₹ 24,000">
+                            </label>
+
+                            <button class="btn primary" id="market-generate">
+                                Generate Listings
+                            </button>
+                        </div>
+
+                        <div id="market-output" class="market-output"></div>
+                    </section>
+
+                    <!-- Data Source -->
+                    <div class="source-note">
+                        Analytics are calculated from the included India Soil Dataset
+                        and filtered using the values you searched.
+                        General soil-management reference:
+                        <a
+                            href="https://www.fao.org/soils-portal/soil-management/en/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            FAO Soils Portal ↗
+                        </a>.
+                    </div>
+
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- JavaScript Dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/analytics.js"></script>
+</body>
+</html>

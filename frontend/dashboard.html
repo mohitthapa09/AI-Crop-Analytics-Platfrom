@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Dashboard — AgriVision AI</title>
+
+    <!-- Main and Dashboard Stylesheets -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+
+<body>
+    <!-- Navigation Sidebar -->
+    <header id="navbar"></header>
+
+    <main class="app-main">
+        <div class="app-content">
+
+            <!-- Dashboard Welcome Section -->
+            <section class="card dashboard-hero">
+                <div>
+                    <div class="badge ok">
+                        AGRI DATA CONTROL CENTER
+                    </div>
+
+                    <h1 id="welcome">Dashboard</h1>
+
+                    <p class="muted">
+                        A live view of the soil database, your saved scans,
+                        and the profiles available for analysis.
+                    </p>
+                </div>
+
+                <div class="dashboard-actions">
+                    <a class="btn primary" href="/search-scan">
+                        + New Soil Scan
+                    </a>
+
+                    <a class="btn" href="/analytics">
+                        View Analytics
+                    </a>
+                </div>
+            </section>
+
+            <!-- Dashboard Statistics -->
+            <section class="stat-grid">
+                <div class="stat-card">
+                    <div class="value" id="st-scans">—</div>
+                    <div class="label">Your scans</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="value" id="st-records">—</div>
+                    <div class="label">Soil cases</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="value" id="st-states">—</div>
+                    <div class="label">States / UTs</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="value" id="st-soils">—</div>
+                    <div class="label">Soil types</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="value" id="st-cities">—</div>
+                    <div class="label">Locations</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="value" id="st-crops">—</div>
+                    <div class="label">Crop entries</div>
+                </div>
+            </section>
+
+            <!-- Soil Database and Recent Scan Activity -->
+            <div class="data-panel">
+
+                <!-- Soil Database Coverage -->
+                <section class="card">
+                    <h2 class="section-title">
+                        <span class="green">◉</span>
+                        Soil database coverage
+                    </h2>
+
+                    <p class="muted" style="font-size: 10px;">
+                        Counts below are calculated from the SQLite dataset
+                        included with this project.
+                    </p>
+
+                    <div class="soil-list" id="soil-list">
+                        <p class="muted">Loading database…</p>
+                    </div>
+                </section>
+
+                <!-- Recent Scan Activity -->
+                <section class="card">
+                    <h2 class="section-title">
+                        <span class="green">▣</span>
+                        Recent scan activity
+                    </h2>
+
+                    <div id="recent">
+                        <p class="muted">Loading…</p>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Latest Searches and Quick Actions -->
+            <div class="dash-grid" style="margin-top: 18px;">
+
+                <!-- Latest Searches -->
+                <section class="card">
+                    <h2 class="section-title">
+                        <span class="green">↺</span>
+                        Latest searches
+                    </h2>
+
+                    <div id="recent-searches">
+                        <p class="muted">Loading…</p>
+                    </div>
+                </section>
+
+                <!-- Quick Actions -->
+                <section class="card">
+                    <h2 class="section-title">
+                        <span class="green">✦</span>
+                        Quick actions
+                    </h2>
+
+                    <div class="quick-links">
+                        <a href="/search-scan">
+                            Search soil profile
+                        </a>
+
+                        <a href="/search-scan">
+                            Run AI soil scan
+                        </a>
+
+                        <a href="/analytics">
+                            Dataset analytics
+                        </a>
+
+                        <a href="/history">
+                            Scan &amp; search history
+                        </a>
+
+                        <a href="/marketplace">
+                            Create marketplace ad
+                        </a>
+
+                        <a href="/export-report">
+                            Export report
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- JavaScript Dependencies -->
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

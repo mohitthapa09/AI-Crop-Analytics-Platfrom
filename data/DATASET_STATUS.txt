@@ -1,0 +1,5 @@
+India Soil Dataset integrated into AgriVision-AI.
+Source workbook: India_Soil_Dataset.xlsx
+Sheet imported: Soil Data
+Records imported: 155
+Pre-populated SQLite database: database/agrivision.db

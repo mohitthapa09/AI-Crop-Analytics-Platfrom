@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Scan &amp; Search History — AgriVision AI</title>
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        /* =========================
+           History Header
+        ========================= */
+
+        .history-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .history-head h1 {
+            font-size: 24px;
+            margin: 0 0 5px;
+        }
+
+        .history-head p {
+            font-size: 10px;
+            margin: 0;
+        }
+
+        /* =========================
+           History Filter Tabs
+        ========================= */
+
+        .history-tabs {
+            display: flex;
+            gap: 8px;
+            margin: 16px 0;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            border: 1px solid var(--border);
+            background: #fff;
+            border-radius: 999px;
+            padding: 8px 13px;
+            font-size: 10px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .tab.active {
+            background: #18b85b;
+            color: #fff;
+            border-color: #18b85b;
+        }
+
+        /* =========================
+           History List
+        ========================= */
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .history-row {
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 12px 14px;
+            display: grid;
+            grid-template-columns: 38px 1fr auto;
+            align-items: center;
+            gap: 12px;
+            background: #fff;
+        }
+
+        .history-row:hover {
+            border-color: #18b85b;
+        }
+
+        .history-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #e0f8e9;
+            color: #0b9d47;
+            display: grid;
+            place-items: center;
+        }
+
+        .history-main b {
+            display: block;
+            font-size: 11px;
+        }
+
+        .history-main small {
+            color: #7b8da3;
+            font-size: 9px;
+        }
+
+        /* =========================
+           Confidence and Count
+        ========================= */
+
+        .confidence {
+            background: #dff8e8;
+            color: #0c9946;
+            padding: 4px 9px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .count {
+            font-size: 10px;
+            color: #8191a5;
+            margin: 0 0 8px;
+        }
+
+        /* =========================
+           Scan Detail Dialog
+        ========================= */
+
+        .detail-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        #detail {
+            width: min(700px, calc(100% - 32px));
+            max-width: 700px;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 0;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 20px 60px rgba(16, 33, 59, 0.25);
+        }
+
+        #detail::backdrop {
+            background: rgba(10, 25, 20, 0.55);
+        }
+
+        .dialog-body {
+            min-width: 0;
+        }
+
+        /* =========================
+           Mobile Responsive Layout
+        ========================= */
+
+        @media (max-width: 600px) {
+            .history-head {
+                flex-direction: column;
+            }
+
+            .history-row {
+                grid-template-columns: 36px minmax(0, 1fr);
+                gap: 10px;
+            }
+
+            .confidence {
+                grid-column: 2;
+                justify-self: start;
+            }
+
+            #detail {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Sidebar -->
+    <header id="navbar"></header>
+
+    <main class="app-main">
+        <div class="app-content">
+
+            <!-- History Dashboard -->
+            <section class="card">
+
+                <!-- Page Header -->
+                <div class="history-head">
+                    <div>
+                        <div class="badge ok">ACTIVITY LOG</div>
+
+                        <h1>Scan &amp; Search History</h1>
+
+                        <p class="muted">
+                            Every soil profile search and AI soil scan is
+                            stored against your account and listed newest first.
+                        </p>
+                    </div>
+
+                    <button
+                        class="btn"
+                        id="refresh-history"
+                        type="button"
+                    >
+                        ↻ Refresh
+                    </button>
+                </div>
+
+                <!-- Activity Filters -->
+                <div class="history-tabs" role="group" aria-label="Filter history">
+                    <button
+                        class="tab active"
+                        id="tab-all"
+                        type="button"
+                        aria-pressed="true"
+                    >
+                        All activity
+                    </button>
+
+                    <button
+                        class="tab"
+                        id="tab-scans"
+                        type="button"
+                        aria-pressed="false"
+                    >
+                        AI scans
+                    </button>
+
+                    <button
+                        class="tab"
+                        id="tab-searches"
+                        type="button"
+                        aria-pressed="false"
+                    >
+                        Soil searches
+                    </button>
+                </div>
+
+                <!-- Activity Count -->
+                <div class="count" id="history-count" aria-live="polite">
+                    Loading…
+                </div>
+
+                <!-- History Entries Rendered by history.js -->
+                <div class="history-list" id="rows">
+                    <p class="muted">Loading your activity…</p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Scan Details Dialog -->
+    <dialog id="detail" aria-label="Soil scan details">
+        <div class="dialog-body" id="detail-body"></div>
+    </dialog>
+
+    <!-- JavaScript Dependencies -->
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/history.js"></script>
+
+    <!-- Refresh History -->
+    <script>
+        document.getElementById("refresh-history")
+            .addEventListener("click", () => {
+                if (typeof loadAll === "function") {
+                    loadAll();
+                }
+            });
+    </script>
+</body>
+</html>

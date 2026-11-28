@@ -1,0 +1,776 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Search &amp; Soil Scan — AgriVision-AI</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        /* ========================================
+           PAGE HERO
+        ======================================== */
+
+        .page-hero {
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(4, 25, 30, 0.94),
+                    rgba(8, 42, 27, 0.78)
+                ),
+                url("https://commons.wikimedia.org/wiki/Special:FilePath/Wheat_Field_Crop.jpg?width=1800")
+                center / cover no-repeat;
+        }
+
+        /* ========================================
+           SEARCH LAYOUT & FARM METADATA
+        ======================================== */
+
+        .search-layout {
+            display: grid;
+            grid-template-columns: 390px 1fr;
+            gap: 18px;
+            margin-top: 18px;
+        }
+
+        .farm-card {
+            padding: 19px;
+        }
+
+        .farm-card .grid-2 {
+            gap: 10px 12px;
+        }
+
+        .farm-card select,
+        .farm-card input {
+            height: 38px;
+        }
+
+        .farm-card label {
+            font-size: 10px;
+        }
+
+        /* Soil type selection */
+
+        .soil-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px;
+            margin-top: 6px;
+        }
+
+        .soil-choice {
+            padding: 0;
+            overflow: hidden;
+            cursor: pointer;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .soil-choice input {
+            display: none;
+        }
+
+        .soil-swatch {
+            height: 56px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .soil-choice span {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 7px 8px;
+            font-size: 10px;
+        }
+
+        .soil-choice:has(input:checked) {
+            outline: 2px solid #18b85b;
+        }
+
+        .soil-choice:has(input:checked) span::after {
+            content: "✓";
+            display: grid;
+            place-items: center;
+            width: 15px;
+            height: 15px;
+            color: #fff;
+            background: #18b85b;
+            border-radius: 50%;
+            font-size: 10px;
+        }
+
+        /* ========================================
+           SOIL IMAGE UPLOAD & SCAN
+        ======================================== */
+
+        .upload-card {
+            display: flex;
+            flex-direction: column;
+            min-height: 500px;
+        }
+
+        .upload-zone {
+            position: relative;
+            display: grid;
+            place-items: center;
+            height: 235px;
+            overflow: hidden;
+            text-align: center;
+            background: linear-gradient(180deg, #fbfdff, #f6faff);
+            border: 1.5px dashed #b7c9dc;
+            border-radius: 12px;
+        }
+
+        .upload-zone input {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .upload-inner {
+            pointer-events: none;
+        }
+
+        .upload-icon {
+            color: #8ca0b8;
+            font-size: 36px;
+        }
+
+        .upload-inner strong {
+            display: block;
+            margin: 6px 0;
+            font-size: 12px;
+        }
+
+        .upload-inner small {
+            color: #8597ae;
+        }
+
+        .upload-card .scan-thumb {
+            max-width: 100%;
+            max-height: 210px;
+            margin: 12px auto;
+        }
+
+        .upload-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .scan-result {
+            margin-top: 12px;
+            padding: 14px;
+            background: #fbfdfc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .result-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-result-box {
+            margin-top: 12px;
+        }
+
+        .result-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        /* ========================================
+           CROP REFERENCE GALLERY
+        ======================================== */
+
+        .gallery,
+        .soil-library {
+            margin-top: 18px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 11px;
+            margin-top: 12px;
+        }
+
+        .crop-tile {
+            position: relative;
+            min-height: 175px;
+            overflow: hidden;
+            background: #314d39 center / cover no-repeat;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(16, 33, 59, 0.06);
+        }
+
+        .crop-tile::after {
+            position: absolute;
+            inset: 0;
+            content: "";
+            background: linear-gradient(
+                180deg,
+                transparent 38%,
+                rgba(6, 16, 27, 0.76)
+            );
+        }
+
+        .crop-label {
+            position: absolute;
+            z-index: 1;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            padding: 12px;
+            color: #fff;
+        }
+
+        .crop-label b {
+            display: block;
+            font-size: 12px;
+        }
+
+        .crop-label small {
+            display: block;
+            margin-top: 3px;
+            color: #e9f0f6;
+            font-size: 9px;
+            line-height: 1.45;
+        }
+
+        .crop-link {
+            display: inline-block;
+            margin-top: 6px;
+            color: #bff7d3;
+            font-size: 8px;
+            text-decoration: underline;
+        }
+
+        /* ========================================
+           SOIL TYPE LIBRARY
+        ======================================== */
+
+        .soil-library-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .soil-info {
+            padding: 12px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .soil-info .dot {
+            width: 36px;
+            height: 36px;
+            margin-bottom: 8px;
+            border-radius: 11px;
+        }
+
+        .soil-info b {
+            font-size: 11px;
+        }
+
+        .soil-info p {
+            margin: 5px 0 0;
+            color: #718197;
+            font-size: 9px;
+            line-height: 1.5;
+        }
+
+        .data-note {
+            margin-top: 7px;
+            color: #8b9bad;
+            font-size: 9px;
+        }
+
+        /* ========================================
+           RESPONSIVE DESIGN
+        ======================================== */
+
+        @media (max-width: 1050px) {
+            .search-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .soil-library-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .soil-library-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Shared navigation -->
+    <header id="navbar"></header>
+
+    <main class="app-main">
+        <div class="app-content">
+
+            <!-- ====================================
+                 PAGE HERO
+            ===================================== -->
+
+            <section class="page-hero">
+                <div>
+                    <span class="eyebrow">✦ Field intelligence</span>
+
+                    <h1>Search, verify &amp; scan soil</h1>
+
+                    <p>
+                        Choose a location and crop to read the dataset profile,
+                        or upload a soil sample for AI visual analysis.
+                        The API key stays on the server.
+                    </p>
+
+                    <div class="hero-tags">
+                        <span>India Soil Dataset</span>
+                        <span>AI Soil Vision</span>
+                        <span>Saved History</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====================================
+                 SEARCH AND SCAN LAYOUT
+            ===================================== -->
+
+            <div class="search-layout">
+
+                <!-- Farm metadata and soil search -->
+                <section class="card farm-card">
+                    <h2 class="section-title">
+                        <span class="green">☷</span>
+                        Farm Metadata &amp; Search
+                    </h2>
+
+                    <div class="grid-2">
+                        <label>
+                            Country
+                            <select disabled>
+                                <option>India</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            State / Province
+                            <select id="state">
+                                <option value="">Loading…</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <label>
+                        City
+                        <select id="city" disabled>
+                            <option value="">Select state first</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Crop / Farming Type
+                        <select id="crop">
+                            <option value="">All crops</option>
+                        </select>
+                    </label>
+
+                    <div class="grid-2">
+                        <label>
+                            Soil pH
+                            <input
+                                id="ph-display"
+                                value="6.8"
+                                inputmode="decimal"
+                            >
+                        </label>
+
+                        <label>
+                            Moisture (%)
+                            <input
+                                id="moist-display"
+                                value="52"
+                                inputmode="decimal"
+                            >
+                        </label>
+                    </div>
+
+                    <label>
+                        🌾 Farm / Land Size (acres)
+                        <input
+                            id="farm_size"
+                            value="5"
+                            placeholder="e.g. 5"
+                        >
+                    </label>
+
+                    <div class="data-note">
+                        User-entered field values are not written into the
+                        public dataset.
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+                        <label style="margin:0;">Soil Type</label>
+                        <span class="data-note">Live from local database</span>
+                    </div>
+
+                    <div class="soil-options" id="soil-options"></div>
+
+                    <select id="soil_type" class="hidden">
+                        <option value="All">All</option>
+                    </select>
+
+                    <div id="search-msg" class="hidden"></div>
+                    <div id="search-result" class="search-result-box"></div>
+
+                    <button
+                        class="btn primary full"
+                        id="search-btn"
+                        type="button"
+                    >
+                        ⌕ Search Soil Profile
+                    </button>
+                </section>
+
+                <!-- Soil sample image upload and AI scan -->
+                <section class="card upload-card">
+                    <div style="display:flex; align-items:center; gap:8px; justify-content:space-between;">
+                        <div>
+                            <h2 class="section-title" style="margin-bottom:3px;">
+                                <span class="green">▣</span>
+                                Soil Sample Scan
+                            </h2>
+
+                            <div class="data-note">
+                                Upload a clear soil image. AI reads visual
+                                features only; location values come from
+                                the dataset.
+                            </div>
+                        </div>
+
+                        <span class="badge ok">● SERVER AI</span>
+                    </div>
+
+                    <label class="upload-zone" style="margin-top:13px;">
+                        <input
+                            type="file"
+                            id="image"
+                            accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                        >
+
+                        <div class="upload-inner">
+                            <div class="upload-icon">☁</div>
+
+                            <strong>
+                                Click to upload or drag &amp; drop soil image
+                            </strong>
+
+                            <small>
+                                PNG, JPG, JPEG or WEBP · max 8 MB
+                            </small>
+                        </div>
+                    </label>
+
+                    <img
+                        id="preview"
+                        class="scan-thumb hidden"
+                        alt="Selected soil sample preview"
+                    >
+
+                    <div id="scan-msg" class="hidden"></div>
+                    <div id="scan-result"></div>
+
+                    <div class="upload-actions">
+                        <button
+                            class="btn primary"
+                            id="scan-btn"
+                            type="button"
+                        >
+                            ⚙ Run AI Analysis
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ====================================
+                 CROP AND FARMING REFERENCE GALLERY
+            ===================================== -->
+
+            <section class="card gallery">
+                <h2 class="section-title">
+                    <span class="green">▣</span>
+                    Crop &amp; Farming Reference
+                </h2>
+
+                <div class="muted" style="font-size:10px;">
+                    Crop names and short descriptions help you identify
+                    the farming type before you search. External reading
+                    links open trusted agricultural references.
+                </div>
+
+                <div class="gallery-grid">
+
+                    <!-- Wheat -->
+                    <div
+                        class="crop-tile"
+                        style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Wheat_Field_in_India.jpg?width=900');"
+                    >
+                        <div class="crop-label">
+                            <b>Wheat</b>
+                            <small>
+                                Rabi cereal; common in cool-season field systems.
+                            </small>
+                            <a
+                                class="crop-link"
+                                href="https://www.fao.org/3/i4009e/i4009e.pdf"
+                                target="_blank"
+                                rel="noopener"
+                            >
+                                Read reference ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Rice -->
+                    <div
+                        class="crop-tile"
+                        style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Rice_Field_Crop.jpg?width=900');"
+                    >
+                        <div class="crop-label">
+                            <b>Rice</b>
+                            <small>
+                                Paddy crop; commonly associated with irrigated
+                                or wet field systems.
+                            </small>
+                            <a
+                                class="crop-link"
+                                href="https://www.fao.org/3/i1193e/i1193e.pdf"
+                                target="_blank"
+                                rel="noopener"
+                            >
+                                Read reference ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Maize -->
+                    <div
+                        class="crop-tile"
+                        style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Maize_Field.jpg?width=900');"
+                    >
+                        <div class="crop-label">
+                            <b>Maize</b>
+                            <small>
+                                Warm-season cereal used across diverse Indian
+                                farming regions.
+                            </small>
+                            <a
+                                class="crop-link"
+                                href="https://www.fao.org/4/i2008e/i2008e.pdf"
+                                target="_blank"
+                                rel="noopener"
+                            >
+                                Read reference ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Cotton -->
+                    <div
+                        class="crop-tile"
+                        style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Cotton_Plant.png?width=800');"
+                    >
+                        <div class="crop-label">
+                            <b>Cotton</b>
+                            <small>
+                                Commercial fibre crop; black soils are
+                                represented in this dataset.
+                            </small>
+                            <a
+                                class="crop-link"
+                                href="https://www.fao.org/4/i4094e/i4094e.pdf"
+                                target="_blank"
+                                rel="noopener"
+                            >
+                                Read reference ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Sugarcane -->
+                    <div
+                        class="crop-tile"
+                        style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Sugarcane_Field.jpg?width=900');"
+                    >
+                        <div class="crop-label">
+                            <b>Sugarcane</b>
+                            <small>
+                                Long-duration crop with substantial water demand.
+                            </small>
+                            <a
+                                class="crop-link"
+                                href="https://www.fao.org/4/i4137e/i4137e.pdf"
+                                target="_blank"
+                                rel="noopener"
+                            >
+                                Read reference ↗
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ====================================
+                 SOIL TYPE LIBRARY
+            ===================================== -->
+
+            <section class="card soil-library">
+                <h2 class="section-title">
+                    <span class="green">◉</span>
+                    Soil Type Library
+                </h2>
+
+                <div class="muted" style="font-size:10px;">
+                    The list below is driven by the soil types actually
+                    present in your local database. Descriptions are general
+                    reference notes; selected location values remain
+                    dataset-specific.
+                </div>
+
+                <div class="soil-library-grid">
+
+                    <div class="soil-info">
+                        <div
+                            class="dot"
+                            style="background:linear-gradient(135deg,#c9b477,#8c6d39);"
+                        ></div>
+                        <b>Alluvial</b>
+                        <p>
+                            River-deposited soil group commonly associated
+                            with fertile agricultural plains.
+                        </p>
+                    </div>
+
+                    <div class="soil-info">
+                        <div class="dot" style="background:#29221e;"></div>
+                        <b>Black (Regur)</b>
+                        <p>
+                            Dark, moisture-retentive soil group important
+                            in parts of central and western India.
+                        </p>
+                    </div>
+
+                    <div class="soil-info">
+                        <div class="dot" style="background:#a64d32;"></div>
+                        <b>Red &amp; Yellow</b>
+                        <p>
+                            Red/yellow soil group represented across several
+                            peninsular and eastern regions.
+                        </p>
+                    </div>
+
+                    <div class="soil-info">
+                        <div class="dot" style="background:#8a6b51;"></div>
+                        <b>Laterite</b>
+                        <p>
+                            Weathered, often acidic soil group found in
+                            high-rainfall landscapes.
+                        </p>
+                    </div>
+
+                    <div class="soil-info">
+                        <div class="dot" style="background:#5f5a52;"></div>
+                        <b>Mountain / Forest</b>
+                        <p>
+                            Hill and forest-associated soils where slope
+                            and erosion management matter.
+                        </p>
+                    </div>
+
+                    <div class="soil-info">
+                        <div class="dot" style="background:#b78b5d;"></div>
+                        <b>Arid / Desert</b>
+                        <p>
+                            Dry-region soils where water conservation
+                            and efficient irrigation are important.
+                        </p>
+                    </div>
+
+                    <div class="soil-info">
+                        <div class="dot" style="background:#8c8b78;"></div>
+                        <b>Saline / Alkaline</b>
+                        <p>
+                            Soils with salt or alkalinity constraints;
+                            local testing is important before amendments.
+                        </p>
+                    </div>
+
+                    <div class="soil-info">
+                        <div class="dot" style="background:#4e5a50;"></div>
+                        <b>Peaty / Marshy</b>
+                        <p>
+                            Organic, wet soils where drainage and water
+                            management can be important.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="data-source">
+                    Reference reading:
+                    <a
+                        href="https://www.fao.org/fileadmin/templates/library/pdf/Soli_pollution__FAO_.pdf"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        FAO overview of major Indian soil types ↗
+                    </a>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ========================================
+         JAVASCRIPT FILES
+    ========================================= -->
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/search.js"></script>
+    <script src="/js/scan.js"></script>
+</body>
+</html>

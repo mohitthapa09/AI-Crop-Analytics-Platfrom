@@ -1,0 +1,528 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Marketplace — AgriVision AI</title>
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        /* =========================
+           Marketplace Layout
+        ========================= */
+
+        .market-hero {
+            margin-bottom: 16px;
+        }
+
+        .market-form {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .market-results {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        /* =========================
+           Listing Cards
+        ========================= */
+
+        .listing-card {
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 15px;
+            background: #fff;
+        }
+
+        .listing-card h3 {
+            font-size: 13px;
+            margin: 0 0 8px;
+        }
+
+        .listing-card textarea {
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 190px;
+            font-size: 10px;
+            line-height: 1.5;
+            resize: vertical;
+        }
+
+        .listing-actions {
+            display: flex;
+            gap: 7px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* =========================
+           Verified Soil Profile
+        ========================= */
+
+        .verified {
+            margin-top: 13px;
+            padding: 11px;
+            border-radius: 10px;
+            background: #f3fbf6;
+            border: 1px solid #d9f0e1;
+            font-size: 10px;
+        }
+
+        .verified b {
+            color: #0b9946;
+        }
+
+        /* =========================
+           Responsive Layout
+        ========================= */
+
+        @media (max-width: 900px) {
+            .market-form,
+            .market-results {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .market-form,
+            .market-results {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Sidebar -->
+    <header id="navbar"></header>
+
+    <main class="container">
+
+        <!-- Marketplace Introduction -->
+        <section class="card market-hero">
+            <div class="badge ok">MARKETPLACE TOOLS</div>
+
+            <h1>Marketplace Ad Generator</h1>
+
+            <p class="muted">
+                Build editable farm listings from your selected crop,
+                location and verified soil profile. The generator never
+                invents weather, yield or soil measurements.
+            </p>
+        </section>
+
+        <!-- Listing Information Form -->
+        <section class="card">
+
+            <div class="market-form">
+
+                <!-- Crop Selection -->
+                <label for="crop">
+                    Crop
+
+                    <select id="crop">
+                        <option value="">Loading…</option>
+                    </select>
+                </label>
+
+                <!-- Land Size -->
+                <label for="farm">
+                    Farm / Land Size
+
+                    <input
+                        type="text"
+                        id="farm"
+                        placeholder="e.g. 5 acres"
+                    >
+                </label>
+
+                <!-- Price -->
+                <label for="price">
+                    Price / ton
+
+                    <input
+                        type="text"
+                        id="price"
+                        placeholder="e.g. ₹24,000"
+                    >
+                </label>
+
+                <!-- State Selection -->
+                <label for="state">
+                    State / UT
+
+                    <select id="state">
+                        <option value="">Loading…</option>
+                    </select>
+                </label>
+
+                <!-- City Selection -->
+                <label for="city">
+                    City
+
+                    <select id="city" disabled>
+                        <option value="">Select state first</option>
+                    </select>
+                </label>
+
+                <!-- Contact Details -->
+                <label for="contact">
+                    Contact
+
+                    <input
+                        type="text"
+                        id="contact"
+                        placeholder="phone / email"
+                    >
+                </label>
+
+            </div>
+
+            <!-- Optional Dataset Profile -->
+            <label
+                for="with-soil"
+                style="
+                    display: flex;
+                    gap: 8px;
+                    align-items: center;
+                    margin-top: 7px;
+                "
+            >
+                <input
+                    type="checkbox"
+                    id="with-soil"
+                    style="width: auto;"
+                >
+
+                Include verified soil profile for the selected location
+            </label>
+
+            <!-- Generate Listings -->
+            <button class="btn primary" id="gen" type="button">
+                Generate 3 Listings
+            </button>
+
+            <!-- Status Messages -->
+            <div
+                id="msg"
+                class="hidden"
+                role="status"
+                aria-live="polite"
+            ></div>
+
+            <!-- Soil Profile Details -->
+            <div id="verified" class="verified hidden"></div>
+
+        </section>
+
+        <!-- Generated Listings -->
+        <section
+            class="market-results"
+            id="results"
+            aria-label="Generated marketplace listings"
+        ></section>
+
+    </main>
+
+    <!-- JavaScript Dependencies -->
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+
+    <script>
+        /* =========================
+           Initialize Marketplace
+        ========================= */
+
+        requireAuth().then(async () => {
+            renderNavbar("marketplace");
+
+            try {
+                // Load crop and state data concurrently.
+                const [{ crops }, { states }] = await Promise.all([
+                    API.getCrops(),
+                    API.getStates()
+                ]);
+
+                // Populate crop selector.
+                el("crop").innerHTML = `
+                    <option value="">Select crop</option>
+                    ${crops.map(crop => `
+                        <option value="${esc(crop)}">
+                            ${esc(crop)}
+                        </option>
+                    `).join("")}
+                `;
+
+                // Populate state selector.
+                el("state").innerHTML = `
+                    <option value="">Select State / UT</option>
+                    ${states.map(state => `
+                        <option value="${esc(state)}">
+                            ${esc(state)}
+                        </option>
+                    `).join("")}
+                `;
+
+            } catch (error) {
+                showAlert("msg", error.message);
+            }
+
+            // Load cities whenever the selected state changes.
+            el("state").addEventListener("change", loadCities);
+
+            // Generate listings on button click.
+            el("gen").addEventListener("click", generate);
+        });
+
+        /* =========================
+           Load Cities
+        ========================= */
+
+        async function loadCities() {
+            const state = el("state").value;
+            const citySelect = el("city");
+
+            citySelect.disabled = true;
+            citySelect.innerHTML = `
+                <option value="">
+                    ${state ? "Loading…" : "Select state first"}
+                </option>
+            `;
+
+            if (!state) {
+                return;
+            }
+
+            try {
+                const { cities } = await API.getCities(state);
+
+                citySelect.innerHTML = `
+                    <option value="">Select city</option>
+                    ${cities.map(city => `
+                        <option value="${esc(city)}">
+                            ${esc(city)}
+                        </option>
+                    `).join("")}
+                `;
+
+                citySelect.disabled = false;
+
+            } catch (error) {
+                citySelect.innerHTML = `
+                    <option value="">Unable to load cities</option>
+                `;
+
+                showAlert("msg", error.message);
+            }
+        }
+
+        /* =========================
+           Generate Marketplace Ads
+        ========================= */
+
+        async function generate() {
+            hideAlert("msg");
+
+            const crop = el("crop").value;
+            const farm = el("farm").value.trim();
+            const price = el("price").value.trim();
+            const state = el("state").value;
+            const city = el("city").value;
+            const contact = el("contact").value.trim();
+
+            // Validate required fields.
+            if (!crop || !farm || !state || !city || !contact) {
+                showAlert(
+                    "msg",
+                    "Please complete crop, land size, location and contact."
+                );
+                return;
+            }
+
+            setLoading(
+                "gen",
+                true,
+                "Generating listings…"
+            );
+
+            // Clear any previous optional soil profile.
+            el("verified").classList.add("hidden");
+            el("verified").textContent = "";
+
+            try {
+                let profile = null;
+
+                // Retrieve dataset information if requested.
+                if (el("with-soil").checked) {
+                    const result = await API.searchSoil({
+                        state,
+                        city,
+                        crop
+                    });
+
+                    profile = result.profile;
+
+                    if (!profile) {
+                        throw new Error(
+                            "No soil profile was returned for this location."
+                        );
+                    }
+
+                    el("verified").classList.remove("hidden");
+
+                    el("verified").innerHTML = `
+                        <b>Dataset profile:</b>
+                        ${esc(profile.soil_type || "—")}
+                        · pH ${esc(profile.ph_avg ?? "—")}
+                        · moisture ${esc(profile.moisture_avg ?? "—")}%
+                        · typical crops ${esc(profile.typical_crops || "—")}
+
+                        <p>
+                            These are dataset reference values, not live
+                            field measurements.
+                        </p>
+                    `;
+                }
+
+                const locationText = `${city}, ${state}, India`;
+
+                // Build common listing details.
+                const base = [
+                    `Crop: ${crop}`,
+                    `Farm: ${farm}`,
+                    `Location: ${locationText}`,
+                    price ? `Price: ${price}` : "",
+                    `Contact: ${contact}`,
+                    profile
+                        ? `Soil profile: ${profile.soil_type || "—"}; pH ${profile.ph_avg ?? "—"}; moisture ${profile.moisture_avg ?? "—"}%.`
+                        : ""
+                ].filter(Boolean).join("\n");
+
+                // Three editable listing templates.
+                const ads = [
+                    [
+                        "Farm-gate listing",
+                        `${crop} available from a local farm.
+
+${base}
+
+Please confirm current stock, quality, harvest timing and delivery terms.`
+                    ],
+                    [
+                        "Quality-focused listing",
+                        `Explore ${crop} with transparent location and profile context.
+
+${base}
+
+Current field/sample verification is recommended before final purchase terms.`
+                    ],
+                    [
+                        "Short social listing",
+                        `${crop} available — ${locationText}. ${farm}.
+${price ? `Price: ${price}. ` : ""}Contact: ${contact}.
+${profile ? `Dataset soil profile: ${profile.soil_type || "—"}.` : ""}`
+                    ]
+                ];
+
+                // Render generated listing cards.
+                el("results").innerHTML = ads.map(([title, text]) => `
+                    <article class="listing-card">
+                        <h3>${esc(title)}</h3>
+
+                        <textarea
+                            readonly
+                            aria-label="${esc(title)} text"
+                        >${esc(text)}</textarea>
+
+                        <div class="listing-actions">
+                            <button
+                                class="btn small"
+                                type="button"
+                                data-copy
+                            >
+                                Copy
+                            </button>
+
+                            <button
+                                class="btn small"
+                                type="button"
+                                data-save
+                            >
+                                Save .txt
+                            </button>
+                        </div>
+                    </article>
+                `).join("");
+
+                // Copy and download handlers use each card's textarea.
+                document.querySelectorAll(".listing-card").forEach(card => {
+                    const textarea = card.querySelector("textarea");
+                    const copyButton = card.querySelector("[data-copy]");
+                    const saveButton = card.querySelector("[data-save]");
+
+                    copyButton.addEventListener("click", async () => {
+                        try {
+                            await navigator.clipboard.writeText(
+                                textarea.value
+                            );
+
+                            copyButton.textContent = "Copied";
+
+                        } catch (_) {
+                            // Fallback for browsers without clipboard access.
+                            textarea.focus();
+                            textarea.select();
+
+                            const copied = document.execCommand("copy");
+
+                            copyButton.textContent = copied
+                                ? "Copied"
+                                : "Select & Copy";
+                        }
+                    });
+
+                    saveButton.addEventListener("click", () => {
+                        const file = new Blob(
+                            [textarea.value],
+                            { type: "text/plain;charset=utf-8" }
+                        );
+
+                        const url = URL.createObjectURL(file);
+                        const link = document.createElement("a");
+
+                        link.href = url;
+                        link.download = `agrivision-ad-${Date.now()}.txt`;
+
+                        document.body.appendChild(link);
+                        link.click();
+                        link.remove();
+
+                        URL.revokeObjectURL(url);
+                    });
+                });
+
+                showAlert(
+                    "msg",
+                    "Three editable listings generated successfully.",
+                    "success"
+                );
+
+            } catch (error) {
+                showAlert("msg", error.message);
+
+            } finally {
+                setLoading("gen", false);
+            }
+        }
+    </script>
+</body>
+</html>

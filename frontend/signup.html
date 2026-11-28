@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Create Account — AgriVision AI</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/login.css">
+</head>
+
+<body class="auth-body">
+
+    <main class="auth-wrap">
+
+        <!-- =====================================
+             BRANDING AND INTRODUCTION
+        ====================================== -->
+
+        <section class="auth-brand">
+
+            <div class="auth-logo">
+                <span class="leaf">🌿</span>
+                <span>
+                    AgriVision
+                    <span style="color:#38d87a;">AI</span>
+                </span>
+            </div>
+
+            <div class="brand-copy">
+                <span class="eyebrow">FIELD WORKSPACE</span>
+
+                <h1>
+                    Build your soil<br>
+                    intelligence hub.
+                </h1>
+
+                <p>
+                    Create one secure workspace for soil searches,
+                    AI sample scans, dataset analytics, history,
+                    and marketplace-ready listings.
+                </p>
+
+                <div class="signup-points">
+
+                    <div>
+                        <b>01 · Search</b>
+                        — explore location-level soil profiles from
+                        the included database.
+                    </div>
+
+                    <div>
+                        <b>02 · Scan</b>
+                        — send soil images to the server-side AI
+                        vision service.
+                    </div>
+
+                    <div>
+                        <b>03 · Analyze</b>
+                        — compare dataset classes and keep a clean
+                        activity history.
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="auth-source">
+                Your OpenRouter key stays in the backend .env file
+                — never in the browser.
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             SIGNUP FORM
+        ====================================== -->
+
+        <section class="auth-panel">
+
+            <div class="auth-card">
+
+                <div class="auth-icon">✦</div>
+
+                <h2>Create account</h2>
+
+                <div class="auth-sub">
+                    Start your AgriVision AI workspace in a few seconds.
+                </div>
+
+                <form id="signup-form" novalidate>
+
+                    <!-- Full name -->
+                    <label for="name">
+                        Full Name
+                        <input
+                            type="text"
+                            id="name"
+                            autocomplete="name"
+                            placeholder="Your full name"
+                        >
+                    </label>
+
+                    <!-- Email address -->
+                    <label for="email">
+                        Email Address
+                        <input
+                            type="email"
+                            id="email"
+                            autocomplete="email"
+                            placeholder="you@example.com"
+                        >
+                    </label>
+
+                    <!-- Password -->
+                    <label for="password">
+                        Password
+                        <input
+                            type="password"
+                            id="password"
+                            autocomplete="new-password"
+                            placeholder="At least 8 characters"
+                        >
+                    </label>
+
+                    <!-- Confirm password -->
+                    <label for="confirm">
+                        Confirm Password
+                        <input
+                            type="password"
+                            id="confirm"
+                            autocomplete="new-password"
+                            placeholder="Repeat your password"
+                        >
+                    </label>
+
+                    <!-- Submit button -->
+                    <button
+                        class="btn primary full"
+                        id="signup-btn"
+                        type="submit"
+                    >
+                        Create My Workspace
+                    </button>
+
+                </form>
+
+                <!-- Validation and API messages -->
+                <div
+                    id="msg"
+                    class="hidden"
+                    role="alert"
+                    aria-live="polite"
+                ></div>
+
+                <div class="auth-divider"></div>
+
+                <!-- Login link -->
+                <div class="register-row">
+                    Already have an account?
+                    <a href="/login">Sign in</a>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =====================================
+         JAVASCRIPT FILES
+    ====================================== -->
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+
+    <!-- =====================================
+         SIGNUP VALIDATION AND SUBMISSION
+    ====================================== -->
+
+    <script>
+        const $ = (id) => document.getElementById(id);
+
+        // Redirect users who are already authenticated.
+        redirectIfAuthed();
+
+        // Handle account creation.
+        $("signup-form").addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const name = $("name").value.trim();
+            const email = $("email").value.trim();
+            const password = $("password").value;
+            const confirmPassword = $("confirm").value;
+
+            // Validate full name.
+            if (!name) {
+                return showAlert("msg", "Please enter your name.");
+            }
+
+            // Validate email.
+            if (!email) {
+                return showAlert("msg", "Please enter your email.");
+            }
+
+            // Validate password length.
+            if (password.length < 8) {
+                return showAlert(
+                    "msg",
+                    "Password must be at least 8 characters."
+                );
+            }
+
+            // Validate password confirmation.
+            if (password !== confirmPassword) {
+                return showAlert(
+                    "msg",
+                    "Passwords do not match."
+                );
+            }
+
+            // Disable the button while creating the account.
+            setLoading(
+                "signup-btn",
+                true,
+                "Creating workspace…"
+            );
+
+            try {
+                // Send signup details to the backend API.
+                await API.signup(name, email, password);
+
+                // Redirect after successful registration.
+                location.replace("/dashboard");
+
+            } catch (error) {
+                showAlert(
+                    "msg",
+                    error.message || "Unable to create your account."
+                );
+
+            } finally {
+                // Restore the submit button.
+                setLoading("signup-btn", false);
+            }
+        });
+    </script>
+
+</body>
+</html>

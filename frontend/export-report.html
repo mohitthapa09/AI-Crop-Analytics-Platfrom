@@ -1,0 +1,757 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>AgriVision AI — Detailed Report</title>
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        /* =========================
+           Report Layout
+        ========================= */
+
+        .report-shell {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .report-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .report-toolbar h1 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        .report-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* =========================
+           Summary Metrics
+        ========================= */
+
+        .report-summary {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 9px;
+            margin-bottom: 12px;
+        }
+
+        .rmetric {
+            padding: 14px;
+        }
+
+        .rmetric b {
+            display: block;
+            font-size: 22px;
+            margin-top: 5px;
+        }
+
+        /* =========================
+           Report Hero
+        ========================= */
+
+        .report-hero {
+            min-height: 175px;
+            border-radius: 14px;
+            background-size: cover;
+            background-position: center 48%;
+            position: relative;
+            overflow: hidden;
+            color: #fff;
+            margin-bottom: 12px;
+            box-shadow: 0 10px 28px rgba(8, 50, 35, 0.12);
+        }
+
+        .report-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                90deg,
+                rgba(4, 36, 26, 0.88),
+                rgba(4, 36, 26, 0.38),
+                transparent
+            );
+        }
+
+        .report-hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 24px;
+        }
+
+        .report-hero h2 {
+            margin: 6px 0;
+            font-size: 28px;
+        }
+
+        /* =========================
+           Charts and Report Cards
+        ========================= */
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .report-card {
+            padding: 16px;
+        }
+
+        .report-chart {
+            height: 260px;
+        }
+
+        /* =========================
+           Soil and Crop Profile
+        ========================= */
+
+        .report-profile {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 14px;
+        }
+
+        .report-photo {
+            height: 180px;
+            border-radius: 11px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* =========================
+           Recommended Actions
+        ========================= */
+
+        .report-actions {
+            display: grid;
+            gap: 7px;
+        }
+
+        .report-action {
+            padding: 10px;
+            border: 1px solid #dcebe2;
+            border-radius: 9px;
+            background: #fbfefc;
+            font-size: 10px;
+        }
+
+        /* =========================
+           Footer and Loading State
+        ========================= */
+
+        .report-footer {
+            margin-top: 12px;
+            font-size: 9px;
+            color: #7b8a9b;
+        }
+
+        .report-error {
+            padding: 24px;
+        }
+
+        .print-only {
+            display: none;
+        }
+
+        /* =========================
+           Responsive Layout
+        ========================= */
+
+        @media (max-width: 800px) {
+            .report-summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .report-grid,
+            .report-profile {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* =========================
+           Print / Save PDF
+        ========================= */
+
+        @media print {
+            body {
+                background: #fff !important;
+            }
+
+            .app-sidebar,
+            .no-print,
+            .report-toolbar {
+                display: none !important;
+            }
+
+            .app-main {
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            .report-shell {
+                max-width: none;
+            }
+
+            .card {
+                box-shadow: none !important;
+                break-inside: avoid;
+            }
+
+            .print-only {
+                display: block;
+            }
+
+            .report-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .report-summary {
+                grid-template-columns: repeat(5, 1fr);
+            }
+
+            @page {
+                size: A4 portrait;
+                margin: 10mm;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <header id="navbar"></header>
+
+    <main class="app-main">
+        <div class="app-content report-shell">
+
+            <!-- Report Toolbar -->
+            <section class="report-toolbar no-print">
+                <div>
+                    <div class="badge ok">AGRIVISION AI REPORT</div>
+                    <h1>Detailed Analytics Report</h1>
+                </div>
+
+                <div class="report-actions">
+                    <a class="btn" href="/analytics">
+                        ← Analytics
+                    </a>
+
+                    <button class="btn primary" id="print" type="button">
+                        Print / Save PDF
+                    </button>
+                </div>
+            </section>
+
+            <!-- Report Loading Message -->
+            <div id="report-loading" class="card report-error">
+                Building your report from the selected search…
+            </div>
+
+            <!-- Report Content Is Rendered by JavaScript -->
+            <div id="report" style="display: none;"></div>
+
+        </div>
+    </main>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+
+    <!-- Application Scripts -->
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+
+    <script>
+        /* =========================
+           Image Sources
+        ========================= */
+
+        const REPORT_FARMER_IMAGE =
+            "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1800&q=86";
+
+        const CROP_IMAGES = {
+            wheat:
+                "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=82",
+
+            rice:
+                "https://images.unsplash.com/photo-1536630214-8f0f5a3a0d2b?auto=format&fit=crop&w=900&q=82",
+
+            maize:
+                "https://images.unsplash.com/photo-1601593768791-76c7c6f0f9bb?auto=format&fit=crop&w=900&q=82",
+
+            corn:
+                "https://images.unsplash.com/photo-1601593768791-76c7c6f0f9bb?auto=format&fit=crop&w=900&q=82",
+
+            cotton:
+                "https://images.unsplash.com/photo-1592919044700-6e3767f2a5d1?auto=format&fit=crop&w=900&q=82",
+
+            sugarcane:
+                "https://images.unsplash.com/photo-1571942676516-bcab84649e9a?auto=format&fit=crop&w=900&q=82"
+        };
+
+        /* =========================
+           Image Helper
+        ========================= */
+
+        function imgCrop(name) {
+            const cropName = String(name || "").toLowerCase();
+
+            const match = Object.entries(CROP_IMAGES)
+                .find(([key]) => cropName.includes(key));
+
+            return match?.[1] || CROP_IMAGES.rice;
+        }
+
+        /* =========================
+           Search Filters
+        ========================= */
+
+        function filters() {
+            const params = new URLSearchParams(location.search);
+
+            return {
+                state: params.get("state") || "",
+                city: params.get("city") || "",
+                crop: params.get("crop") || "",
+                soil_type: params.get("soil_type") || ""
+            };
+        }
+
+        function qs(filterValues) {
+            const params = new URLSearchParams();
+
+            Object.entries(filterValues).forEach(([key, value]) => {
+                if (value) {
+                    params.set(key, value);
+                }
+            });
+
+            return params.toString();
+        }
+
+        /* =========================
+           Chart Rendering
+        ========================= */
+
+        function renderChart(id, type, rows) {
+            return new Chart(document.getElementById(id), {
+                type,
+
+                data: {
+                    labels: (rows || []).map(item => item.label),
+
+                    datasets: [{
+                        data: (rows || []).map(item => item.count),
+
+                        backgroundColor: [
+                            "#19a65a",
+                            "#3b82f6",
+                            "#f59e0b",
+                            "#ef4444",
+                            "#8b5cf6",
+                            "#14b8a6",
+                            "#64748b"
+                        ],
+
+                        borderWidth: 0
+                    }]
+                },
+
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+
+                    plugins: {
+                        legend: {
+                            display: type === "doughnut",
+                            position: "bottom"
+                        }
+                    },
+
+                    scales: type === "bar"
+                        ? {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    precision: 0
+                                }
+                            },
+
+                            x: {
+                                grid: {
+                                    display: false
+                                }
+                            }
+                        }
+                        : undefined
+                }
+            });
+        }
+
+        /* =========================
+           Build Report
+        ========================= */
+
+        async function build() {
+            await requireAuth();
+
+            renderNavbar("export-report");
+
+            el("print").onclick = () => window.print();
+
+            try {
+                const filterValues = filters();
+                const query = qs(filterValues);
+
+                // Fetch analytics matching the selected filters.
+                const analytics = await API.getAnalytics(
+                    query ? `?${query}` : ""
+                );
+
+                let profile = null;
+                let scan = null;
+
+                // Retrieve the selected location's soil profile.
+                if (filterValues.state) {
+                    try {
+                        const result = await API.searchSoil(filterValues);
+                        profile = result.profile;
+                    } catch (_) {
+                        // Continue building the report if no profile is found.
+                    }
+                }
+
+                // Retrieve an individual scan when a scan ID is provided.
+                const scanId = new URLSearchParams(
+                    location.search
+                ).get("scan");
+
+                if (scanId) {
+                    try {
+                        const result = await API.getScan(scanId);
+
+                        scan = result.scan;
+                        profile = scan.profile || profile;
+                    } catch (_) {
+                        // The general analytics report can still be displayed.
+                    }
+                }
+
+                profile = profile || analytics.profile_summary || null;
+
+                const crop =
+                    filterValues.crop ||
+                    scan?.crop ||
+                    profile?.typical_crops?.split(",")[0]?.trim() ||
+                    "Rice";
+
+                // Retrieve recommendations for the selected location.
+                const recommendations =
+                    profile?.city && profile?.state_ut
+                        ? await API.getRecommendations(
+                            profile.state_ut,
+                            profile.city
+                        ).catch(() => null)
+                        : null;
+
+                const dataset = analytics.dataset;
+
+                // Show the report container.
+                el("report-loading").style.display = "none";
+                el("report").style.display = "block";
+
+                /* =========================
+                   Report HTML
+                ========================= */
+
+                el("report").innerHTML = `
+                    <!-- Report Hero -->
+                    <section
+                        class="report-hero"
+                        style="background-image: url('${REPORT_FARMER_IMAGE}')"
+                    >
+                        <div class="report-hero-content">
+                            <span class="badge ok">
+                                DATASET-GROUNDED RESULT
+                            </span>
+
+                            <h2>${esc(crop)}</h2>
+
+                            <div>
+                                ${esc(filterValues.state || "India")}
+                                ·
+                                ${esc(filterValues.city || "All matching locations")}
+                                ·
+                                ${esc(filterValues.soil_type || "All soil types")}
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Summary Metrics -->
+                    <section class="report-summary">
+                        <div class="card rmetric">
+                            Matching cases
+                            <b>${dataset.total_records ?? 0}</b>
+                        </div>
+
+                        <div class="card rmetric">
+                            States / UTs
+                            <b>${dataset.total_states ?? 0}</b>
+                        </div>
+
+                        <div class="card rmetric">
+                            Soil types
+                            <b>${analytics.soil_types?.length ?? 0}</b>
+                        </div>
+
+                        <div class="card rmetric">
+                            Locations
+                            <b>${dataset.total_cities ?? 0}</b>
+                        </div>
+
+                        <div class="card rmetric">
+                            Average pH
+                            <b>${dataset.avg_ph ?? "—"}</b>
+                        </div>
+                    </section>
+
+                    <!-- Analytics Charts and Search Details -->
+                    <section class="report-grid">
+                        <div class="card report-card">
+                            <h2 class="section-title">
+                                Soil Type Distribution
+                            </h2>
+
+                            <div class="report-chart">
+                                <canvas id="r-soil"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="card report-card">
+                            <h2 class="section-title">
+                                Soil pH Distribution
+                            </h2>
+
+                            <div class="report-chart">
+                                <canvas id="r-ph"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="card report-card">
+                            <h2 class="section-title">
+                                Moisture Class
+                            </h2>
+
+                            <div class="report-chart">
+                                <canvas id="r-moist"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="card report-card">
+                            <h2 class="section-title">
+                                Search Details
+                            </h2>
+
+                            ${row(
+                                "State / UT",
+                                filterValues.state || "All"
+                            )}
+
+                            ${row(
+                                "City",
+                                filterValues.city || "All matching cities"
+                            )}
+
+                            ${row(
+                                "Crop / Farming Type",
+                                filterValues.crop || crop
+                            )}
+
+                            ${row(
+                                "Soil Type",
+                                filterValues.soil_type ||
+                                "All matching soil types"
+                            )}
+
+                            ${row(
+                                "Average Moisture",
+                                dataset.avg_moisture == null
+                                    ? "—"
+                                    : `${dataset.avg_moisture}%`
+                            )}
+                        </div>
+                    </section>
+
+                    <!-- Soil and Crop Profile -->
+                    <section
+                        class="card report-card"
+                        style="margin-top: 12px;"
+                    >
+                        <h2 class="section-title">
+                            Soil &amp; Crop Profile
+                        </h2>
+
+                        ${
+                            profile
+                                ? `
+                                    <div class="report-profile">
+                                        <div
+                                            class="report-photo"
+                                            style="background-image: url('${imgCrop(crop)}')"
+                                        ></div>
+
+                                        <div>
+                                            ${profileCardHTML(profile)}
+                                        </div>
+                                    </div>
+                                `
+                                : `
+                                    <p class="muted">
+                                        No city-level profile was selected.
+                                        The charts and metrics above represent
+                                        all records matching the search.
+                                    </p>
+                                `
+                        }
+                    </section>
+
+                    <!-- Recommended Actions -->
+                    <section
+                        class="card report-card"
+                        style="margin-top: 12px;"
+                    >
+                        <h2 class="section-title">
+                            Recommended Actions
+                        </h2>
+
+                        <div class="report-actions">
+                            ${
+                                (
+                                    recommendations?.recommendations?.items ||
+                                    [
+                                        "Use the dataset as a reference and confirm major input decisions with a laboratory soil test."
+                                    ]
+                                )
+                                .map(item => `
+                                    <div class="report-action">
+                                        ✓ ${esc(item)}
+                                    </div>
+                                `)
+                                .join("")
+                            }
+                        </div>
+                    </section>
+
+                    <!-- Individual AI Scan Details -->
+                    ${
+                        scan
+                            ? `
+                                <section
+                                    class="card report-card"
+                                    style="margin-top: 12px;"
+                                >
+                                    <h2 class="section-title">
+                                        AI Soil Scan
+                                    </h2>
+
+                                    ${row("Scan ID", `#${scan.id}`)}
+
+                                    ${row(
+                                        "Confidence",
+                                        scan.confidence == null
+                                            ? "—"
+                                            : `${Math.round(scan.confidence * 100)}%`
+                                    )}
+
+                                    <ul>
+                                        ${
+                                            (
+                                                scan.visual_analysis?.observations ||
+                                                []
+                                            )
+                                            .map(item => `
+                                                <li>${esc(item)}</li>
+                                            `)
+                                            .join("") ||
+                                            "<li>No visual observations stored.</li>"
+                                        }
+                                    </ul>
+                                </section>
+                            `
+                            : ""
+                    }
+
+                    <!-- Report Footer -->
+                    <div class="report-footer">
+                        Generated by AgriVision AI from the included India
+                        Soil Dataset. Dataset values are not live field
+                        measurements. AI visual analysis is not a substitute
+                        for laboratory soil testing.
+
+                        Report generated ${new Date().toLocaleString()}.
+                    </div>
+                `;
+
+                /* =========================
+                   Render Charts
+                ========================= */
+
+                renderChart(
+                    "r-soil",
+                    "doughnut",
+                    analytics.charts.soil_type
+                );
+
+                renderChart(
+                    "r-ph",
+                    "bar",
+                    analytics.charts.ph_class
+                );
+
+                renderChart(
+                    "r-moist",
+                    "doughnut",
+                    analytics.charts.moisture_class
+                );
+
+            } catch (error) {
+                el("report-loading").innerHTML = `
+                    <div class="alert error">
+                        ${esc(error.message)}
+                    </div>
+                `;
+            }
+        }
+
+        /* =========================
+           Report Detail Row Helper
+        ========================= */
+
+        function row(label, value) {
+            return `
+                <div class="kv">
+                    <span>${esc(label)}</span>
+                    <strong>${esc(value)}</strong>
+                </div>
+            `;
+        }
+
+        // Start report generation.
+        build();
+    </script>
+</body>
+</html>

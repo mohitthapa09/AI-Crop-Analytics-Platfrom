@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Recommendations — AgriVision-AI</title>
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <!-- Navigation Sidebar -->
+    <header id="navbar"></header>
+
+    <main class="container">
+
+        <!-- Page Heading -->
+        <h1>Recommendations</h1>
+
+        <!-- Location Selection -->
+        <section class="card">
+            <div class="grid-3">
+
+                <label for="state">
+                    State / UT
+
+                    <select id="state">
+                        <option value="">Loading…</option>
+                    </select>
+                </label>
+
+                <label for="city">
+                    City
+
+                    <select id="city" disabled>
+                        <option value="">Select state first</option>
+                    </select>
+                </label>
+
+                <label style="align-self: end;">
+                    <button
+                        class="btn primary full"
+                        id="go"
+                        type="button"
+                    >
+                        Get Recommendations
+                    </button>
+                </label>
+
+            </div>
+        </section>
+
+        <!-- Status Messages -->
+        <div
+            id="msg"
+            class="hidden"
+            role="status"
+            aria-live="polite"
+        ></div>
+
+        <!-- Recommendation Results -->
+        <div id="result">
+            <p class="muted">
+                Select a state and city, then press Get Recommendations.
+            </p>
+        </div>
+
+    </main>
+
+    <!-- JavaScript Dependencies -->
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+
+    <script>
+        /* =========================
+           Initialize Recommendations
+        ========================= */
+
+        requireAuth().then(async () => {
+            renderNavbar("recommendations");
+
+            try {
+                // Load available states and union territories.
+                const { states } = await API.getStates();
+
+                el("state").innerHTML = `
+                    <option value="">Select State / UT</option>
+                    ${states.map(state => `
+                        <option value="${esc(state)}">
+                            ${esc(state)}
+                        </option>
+                    `).join("")}
+                `;
+
+            } catch (error) {
+                showAlert("msg", error.message);
+                el("state").innerHTML = `
+                    <option value="">Unable to load states</option>
+                `;
+            }
+
+            // Load cities when a state is selected.
+            el("state").addEventListener("change", loadCities);
+
+            // Fetch recommendations when requested.
+            el("go").addEventListener("click", getRecommendations);
+        });
+
+        /* =========================
+           Load Cities
+        ========================= */
+
+        async function loadCities() {
+            hideAlert("msg");
+
+            const state = el("state").value;
+            const citySelect = el("city");
+
+            citySelect.disabled = true;
+            citySelect.innerHTML = `
+                <option value="">
+                    ${state ? "Loading…" : "Select state first"}
+                </option>
+            `;
+
+            el("result").innerHTML = `
+                <p class="muted">
+                    Select a state and city, then press Get Recommendations.
+                </p>
+            `;
+
+            if (!state) {
+                return;
+            }
+
+            try {
+                const { cities } = await API.getCities(state);
+
+                citySelect.innerHTML = `
+                    <option value="">Select city</option>
+                    ${cities.map(city => `
+                        <option value="${esc(city)}">
+                            ${esc(city)}
+                        </option>
+                    `).join("")}
+                `;
+
+                citySelect.disabled = false;
+
+            } catch (error) {
+                citySelect.innerHTML = `
+                    <option value="">Unable to load cities</option>
+                `;
+
+                showAlert("msg", error.message);
+            }
+        }
+
+        /* =========================
+           Get Soil Recommendations
+        ========================= */
+
+        async function getRecommendations() {
+            hideAlert("msg");
+
+            const state = el("state").value;
+            const city = el("city").value;
+
+            // Validate the selected location.
+            if (!state || !city) {
+                showAlert(
+                    "msg",
+                    "Please select both a state and a city."
+                );
+                return;
+            }
+
+            setLoading("go", true, "Loading…");
+
+            try {
+                const data = await API.getRecommendations(state, city);
+
+                const profile = data.profile;
+                const recommendations = data.recommendations;
+
+                if (!profile || !recommendations) {
+                    throw new Error(
+                        "The server did not return a complete recommendation profile."
+                    );
+                }
+
+                const items = recommendations.items || [];
+
+                el("result").innerHTML = `
+                    <section class="card">
+                        <h2>
+                            ${esc(profile.state_ut || state)}
+                            —
+                            ${esc(profile.city || city)}
+
+                            <span class="badge">
+                                ${esc(recommendations.label || "Recommendations")}
+                            </span>
+                        </h2>
+
+                        <!-- Soil Profile -->
+                        ${profileCardHTML(profile)}
+
+                        <!-- Recommended Actions -->
+                        <h3>Actions</h3>
+
+                        ${
+                            items.length
+                                ? `
+                                    <ul>
+                                        ${items.map(item => `
+                                            <li>${esc(item)}</li>
+                                        `).join("")}
+                                    </ul>
+                                `
+                                : `
+                                    <p class="muted">
+                                        No recommendations are available
+                                        for this location.
+                                    </p>
+                                `
+                        }
+                    </section>
+                `;
+
+            } catch (error) {
+                el("result").innerHTML = "";
+
+                showAlert(
+                    "msg",
+                    error.message || "Unable to load recommendations."
+                );
+
+            } finally {
+                setLoading("go", false);
+            }
+        }
+    </script>
+</body>
+</html>

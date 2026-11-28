@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Profile — AgriVision-AI</title>
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <!-- Navigation Sidebar -->
+    <header id="navbar"></header>
+
+    <main class="container">
+
+        <!-- Page Heading -->
+        <h1>Profile</h1>
+
+        <div class="two-col">
+
+            <!-- =========================
+                 Account Information
+            ========================== -->
+            <section class="card">
+                <h2>Account</h2>
+
+                <div class="kv">
+                    <span>Name</span>
+                    <strong id="p-name">—</strong>
+                </div>
+
+                <div class="kv">
+                    <span>Email</span>
+                    <strong id="p-email">—</strong>
+                </div>
+
+                <div class="kv">
+                    <span>Joined</span>
+                    <strong id="p-created">—</strong>
+                </div>
+
+                <!-- Update Display Name -->
+                <h3>Update name</h3>
+
+                <form id="name-form">
+                    <label for="new-name">
+                        Display name
+
+                        <input
+                            id="new-name"
+                            name="name"
+                            type="text"
+                            autocomplete="name"
+                            maxlength="100"
+                            required
+                        >
+                    </label>
+
+                    <button class="btn primary" type="submit">
+                        Save name
+                    </button>
+                </form>
+
+                <!-- Name Update Status -->
+                <div
+                    id="name-msg"
+                    class="hidden"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+            </section>
+
+            <!-- =========================
+                 Change Password
+            ========================== -->
+            <section class="card">
+                <h2>Change password</h2>
+
+                <form id="pw-form">
+
+                    <label for="cur-pw">
+                        Current password
+
+                        <input
+                            id="cur-pw"
+                            name="current_password"
+                            type="password"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </label>
+
+                    <label for="new-pw">
+                        New password
+
+                        <input
+                            id="new-pw"
+                            name="new_password"
+                            type="password"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+                    </label>
+
+                    <label for="cf-pw">
+                        Confirm new password
+
+                        <input
+                            id="cf-pw"
+                            name="confirm_password"
+                            type="password"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+                    </label>
+
+                    <button class="btn primary" type="submit">
+                        Update password
+                    </button>
+                </form>
+
+                <!-- Password Update Status -->
+                <div
+                    id="pw-msg"
+                    class="hidden"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- JavaScript Dependencies -->
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/profile.js"></script>
+</body>
+</html>

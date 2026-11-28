@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Crop &amp; Farming Reference — AgriVision AI</title>
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        /* =========================
+           Hero Section
+        ========================= */
+
+        .ref-hero {
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(4, 25, 30, 0.9),
+                    rgba(8, 42, 27, 0.52)
+                ),
+                url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85")
+                center / cover;
+
+            height: 145px;
+            border-radius: 16px;
+            padding: 24px 28px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            box-shadow: var(--shadow);
+        }
+
+        .ref-hero h1 {
+            margin: 7px 0 4px;
+            font-size: 25px;
+        }
+
+        .ref-hero p {
+            margin: 0;
+            max-width: 760px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        /* =========================
+           Search and Filters
+        ========================= */
+
+        .ref-tools {
+            display: grid;
+            grid-template-columns: 1.8fr 1fr 1fr 1fr auto;
+            gap: 10px;
+            margin: 18px 0 12px;
+        }
+
+        .ref-tools input,
+        .ref-tools select {
+            margin: 0;
+            height: 42px;
+        }
+
+        /* =========================
+           Category Tabs
+        ========================= */
+
+        .ref-tabs {
+            display: flex;
+            gap: 8px;
+            overflow: auto;
+            margin-bottom: 12px;
+        }
+
+        .ref-tab {
+            border: 1px solid var(--border);
+            background: #fff;
+            border-radius: 999px;
+            padding: 9px 15px;
+            font-weight: 750;
+            color: #52647a;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .ref-tab.active {
+            background: #18b85b;
+            color: #fff;
+            border-color: #18b85b;
+        }
+
+        /* =========================
+           Crop Cards
+        ========================= */
+
+        .crop-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px;
+        }
+
+        .crop-ref-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: 0.18s;
+        }
+
+        .crop-ref-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(16, 33, 59, 0.1);
+        }
+
+        .crop-ref-img {
+            height: 145px;
+            background: center / cover no-repeat;
+        }
+
+        .crop-ref-body {
+            padding: 12px;
+        }
+
+        .crop-ref-body h3 {
+            font-size: 13px;
+            margin: 0 0 7px;
+        }
+
+        .crop-tag {
+            display: inline-block;
+            border-radius: 999px;
+            padding: 3px 7px;
+            font-size: 8px;
+            font-weight: 850;
+            background: #edf8f1;
+            color: #118746;
+            margin-bottom: 8px;
+        }
+
+        .crop-facts {
+            display: grid;
+            gap: 5px;
+            font-size: 9px;
+            color: #6d7e91;
+            line-height: 1.4;
+        }
+
+        .crop-facts b {
+            color: #4c5f73;
+        }
+
+        .ref-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: #078c42;
+            font-size: 9px;
+            font-weight: 850;
+            text-decoration: none;
+        }
+
+        /* =========================
+           Learning Resources
+        ========================= */
+
+        .resource-section {
+            margin-top: 18px;
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 13px;
+        }
+
+        .resource-card {
+            display: grid;
+            grid-template-columns: 82px 1fr;
+            gap: 12px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .resource-img {
+            width: 82px;
+            height: 82px;
+            border-radius: 10px;
+            background: center / cover no-repeat;
+        }
+
+        .resource-card h3 {
+            font-size: 12px;
+            margin: 2px 0 4px;
+        }
+
+        .resource-card p {
+            font-size: 9px;
+            color: #718197;
+            line-height: 1.45;
+            margin: 0;
+        }
+
+        .resource-card a {
+            display: inline-block;
+            margin-top: 8px;
+            color: #078c42;
+            font-size: 9px;
+            font-weight: 850;
+        }
+
+        /* =========================
+           Notes and Empty Results
+        ========================= */
+
+        .ref-note {
+            font-size: 9px;
+            color: #8391a2;
+            margin-top: 9px;
+        }
+
+        .no-results {
+            grid-column: 1 / -1;
+            padding: 30px;
+            text-align: center;
+            border: 1px dashed var(--border);
+            border-radius: 12px;
+            background: #fff;
+            color: #74859a;
+        }
+
+        /* =========================
+           Tablet Responsive Layout
+        ========================= */
+
+        @media (max-width: 1100px) {
+            .crop-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .ref-tools {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+
+            .ref-tools input {
+                grid-column: 1 / -1;
+            }
+
+            .resource-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* =========================
+           Mobile Responsive Layout
+        ========================= */
+
+        @media (max-width: 760px) {
+            .crop-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .ref-tools {
+                grid-template-columns: 1fr;
+            }
+
+            .resource-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .resource-card {
+                grid-template-columns: 70px 1fr;
+            }
+
+            .resource-img {
+                width: 70px;
+                height: 70px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .crop-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ref-hero {
+                height: auto;
+                min-height: 170px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation sidebar -->
+    <header id="navbar"></header>
+
+    <main class="app-main">
+        <div class="app-content">
+
+            <!-- Hero Section -->
+            <section class="ref-hero">
+                <div>
+                    <span class="eyebrow">✿ Agriculture knowledge hub</span>
+
+                    <h1>Crop &amp; Farming Reference</h1>
+
+                    <p>
+                        Explore crop names, farming type, common soil groups,
+                        season and quick field notes. Crop photos are loaded
+                        from online image sources; reference links open the
+                        official learning resources.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Search and Filter Controls -->
+            <section class="ref-tools">
+                <input
+                    id="crop-search"
+                    type="search"
+                    placeholder="Search for a crop (Rice, Wheat, Maize...)"
+                    aria-label="Search crop"
+                >
+
+                <select id="type-filter" aria-label="Filter by crop type">
+                    <option value="all">All Crop Types</option>
+                    <option value="Cereal">Cereals</option>
+                    <option value="Pulse">Pulses</option>
+                    <option value="Oilseed">Oilseeds</option>
+                    <option value="Vegetable">Vegetables</option>
+                    <option value="Fruit">Fruits</option>
+                    <option value="Commercial">Commercial Crops</option>
+                </select>
+
+                <select id="season-filter" aria-label="Filter by season">
+                    <option value="all">All Seasons</option>
+                    <option value="Kharif">Kharif</option>
+                    <option value="Rabi">Rabi</option>
+                    <option value="Summer">Summer</option>
+                    <option value="Year-round">Year-round</option>
+                </select>
+
+                <select id="soil-filter" aria-label="Filter by soil type">
+                    <option value="all">All Soil Types</option>
+                    <option value="Alluvial">Alluvial</option>
+                    <option value="Black">Black</option>
+                    <option value="Loam">Loam</option>
+                    <option value="Sandy Loam">Sandy Loam</option>
+                    <option value="Clay">Clay</option>
+                    <option value="Red">Red</option>
+                </select>
+
+                <button class="btn primary" id="clear-ref" type="button">
+                    ↻ Clear Filters
+                </button>
+            </section>
+
+            <!-- Crop Category Tabs -->
+            <div class="ref-tabs" aria-label="Crop categories">
+                <button class="ref-tab active" data-tab="all" type="button">
+                    ▦ All Crops
+                </button>
+
+                <button class="ref-tab" data-tab="Cereal" type="button">
+                    ◈ Cereals
+                </button>
+
+                <button class="ref-tab" data-tab="Pulse" type="button">
+                    ● Pulses
+                </button>
+
+                <button class="ref-tab" data-tab="Oilseed" type="button">
+                    ◉ Oilseeds
+                </button>
+
+                <button class="ref-tab" data-tab="Vegetable" type="button">
+                    ◆ Vegetables
+                </button>
+
+                <button class="ref-tab" data-tab="Fruit" type="button">
+                    ● Fruits
+                </button>
+
+                <button class="ref-tab" data-tab="Commercial" type="button">
+                    ✦ Commercial Crops
+                </button>
+            </div>
+
+            <!-- Major Crops -->
+            <section class="card">
+                <div
+                    style="
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        gap: 10px;
+                    "
+                >
+                    <div>
+                        <h2 class="section-title">
+                            <span class="green">✿</span>
+                            Major Crops
+                        </h2>
+
+                        <div class="muted" style="font-size: 10px;">
+                            Images are matched to crop names and loaded
+                            from online image sources.
+                        </div>
+                    </div>
+
+                    <a class="ref-link" href="/search-scan">
+                        Search this crop in your soil dataset →
+                    </a>
+                </div>
+
+                <!-- Crop cards are rendered by crop-reference.js -->
+                <div
+                    id="crop-grid"
+                    class="crop-grid"
+                    style="margin-top: 12px;"
+                ></div>
+            </section>
+
+            <!-- Farming Reference and Learning Resources -->
+            <section class="card resource-section">
+                <div
+                    style="
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                    "
+                >
+                    <div>
+                        <h2 class="section-title">
+                            <span class="green">▤</span>
+                            Farming Reference &amp; Learning Resources
+                        </h2>
+
+                        <div class="muted" style="font-size: 10px;">
+                            Online resources are linked to their official websites.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resource cards are rendered by crop-reference.js -->
+                <div
+                    id="resource-grid"
+                    class="resource-grid"
+                    style="margin-top: 12px;"
+                ></div>
+
+                <div class="ref-note">
+                    AgriVision AI uses the included India Soil Dataset for
+                    local soil profiles. External references are provided
+                    for additional reading and are not presented as live
+                    field measurements.
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- JavaScript Dependencies -->
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/crop-reference.js"></script>
+</body>
+</html>

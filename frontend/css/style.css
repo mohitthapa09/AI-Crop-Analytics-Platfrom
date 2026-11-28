@@ -1,0 +1,664 @@
+
+/* ========================================
+   1. ROOT VARIABLES
+======================================== */
+:root {
+    --navy: #0b1730;
+    --navy2: #13223d;
+    --green: #18b85b;
+    --green-dark: #0c9144;
+    --mint: #dcf8e8;
+    --bg: #f5f8fc;
+    --card: #fff;
+    --text: #10213b;
+    --muted: #66778d;
+    --border: #d9e3ee;
+    --danger: #c93b35;
+    --info: #2b65d9;
+    --radius: 15px;
+    --shadow: 0 8px 26px rgba(16, 33, 59, 0.06);
+}
+
+/* ========================================
+   2. GLOBAL STYLES
+======================================== */
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: "Manrope", "Inter", "Segoe UI", system-ui, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+a {
+    color: inherit;
+}
+
+/* ========================================
+   3. APPLICATION BACKGROUND
+======================================== */
+.app-body {
+    background: linear-gradient(
+        180deg,
+        #f7f9fc 0,
+        #f4f7fb 100%
+    );
+}
+
+/* ========================================
+   4. SIDEBAR
+======================================== */
+.app-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 238px;
+    background: linear-gradient(180deg, #0b1730, #0a152a);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 18px 14px;
+    z-index: 80;
+    box-shadow: 10px 0 30px rgba(7, 18, 39, 0.08);
+}
+
+/* Sidebar Branding */
+.side-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-weight: 850;
+    font-size: 19px;
+    letter-spacing: 0.1px;
+    margin: 2px 7px 28px;
+}
+
+.side-brand em {
+    font-style: normal;
+    color: #38d87a;
+}
+
+.brand-leaf {
+    font-size: 25px;
+    color: #20d36a;
+}
+
+/* Sidebar Navigation */
+.side-links {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.side-links a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #cdd9e9;
+    text-decoration: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-weight: 700;
+    font-size: 12px;
+    transition: 0.18s;
+}
+
+.side-links a:hover {
+    background: #142845;
+    color: #fff;
+}
+
+.side-links a.active {
+    background: linear-gradient(90deg, #17ad56, #14a950);
+    color: #fff;
+    box-shadow: 0 5px 14px rgba(23, 173, 86, 0.18);
+}
+
+.side-icon {
+    width: 18px;
+    text-align: center;
+    font-size: 15px;
+}
+
+/* Sidebar Footer and User */
+.side-footer {
+    margin-top: auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 15px;
+}
+
+.side-user {
+    display: grid;
+    grid-template-columns: 34px 1fr 22px;
+    gap: 9px;
+    align-items: center;
+}
+
+.avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #19b85c;
+    display: grid;
+    place-items: center;
+    font-weight: 850;
+}
+
+.side-name {
+    font-weight: 750;
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.side-email {
+    color: #8fa2ba;
+    font-size: 9px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.logout-mini {
+    background: transparent;
+    border: 0;
+    color: #b7c7db;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.mode-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    color: #8297b0;
+    font-size: 9px;
+}
+
+.mode-pill {
+    border: 1px solid #13aa54;
+    color: #2cdd76;
+    border-radius: 999px;
+    padding: 3px 8px;
+}
+
+/* ========================================
+   5. MAIN CONTENT LAYOUT
+======================================== */
+.app-main {
+    margin-left: 238px;
+    min-height: 100vh;
+    padding: 18px 28px 42px;
+}
+
+.app-content {
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.container {
+    margin-left: 238px;
+    min-height: 100vh;
+    padding: 28px 40px 42px;
+    max-width: none;
+}
+
+.container h1 {
+    font-size: 28px;
+}
+
+/* ========================================
+   6. CARDS AND GRID LAYOUTS
+======================================== */
+.card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+}
+
+.card h1,
+.card h2,
+.card h3 {
+    margin-top: 0;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+/* ========================================
+   7. FORMS AND INPUTS
+======================================== */
+label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 750;
+    margin-bottom: 10px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 10px 11px;
+    border: 1px solid #cbd8e7;
+    border-radius: 9px;
+    font: inherit;
+    margin-top: 5px;
+    background: #fff;
+    color: #17233b;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #bceecf;
+    border-color: #18ad55;
+}
+
+/* ========================================
+   8. BUTTONS
+======================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 9px 15px;
+    border-radius: 9px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 750;
+    text-decoration: none;
+    text-align: center;
+}
+
+.btn:hover {
+    border-color: #18ad55;
+}
+
+.btn.primary {
+    background: #18b85b;
+    border-color: #18b85b;
+    color: #fff;
+    box-shadow: 0 3px 7px rgba(24, 184, 91, 0.16);
+}
+
+.btn.primary:hover {
+    background: #0f9e4b;
+}
+
+.btn.full {
+    width: 100%;
+}
+
+.btn.small {
+    padding: 5px 10px;
+    font-size: 0.82rem;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   9. BADGES AND ALERTS
+======================================== */
+.badge {
+    display: inline-block;
+    background: #eff6f2;
+    color: #13753d;
+    border-radius: 999px;
+    padding: 4px 9px;
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+.badge.ok {
+    background: #dff8e8;
+    color: #0c9144;
+}
+
+.alert {
+    border-radius: 9px;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.9rem;
+}
+
+.alert.error {
+    background: #fdeceb;
+    color: var(--danger);
+    border: 1px solid #f5c6c0;
+}
+
+.alert.success {
+    background: #e4f8eb;
+    color: #087a37;
+    border: 1px solid #bfe8cb;
+}
+
+.alert.info {
+    background: #e9f0ff;
+    color: #2357b7;
+    border: 1px solid #cbdaf8;
+}
+
+/* ========================================
+   10. SCAN AND PROFILE COMPONENTS
+======================================== */
+.scan-thumb {
+    max-width: 320px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    display: block;
+    margin: 10px 0;
+}
+
+.profile-card {
+    background: #fbfdfc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 8px;
+}
+
+.profile-card h4 {
+    margin: 10px 0 4px;
+    color: #0b8c42;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.kv {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 0;
+    border-bottom: 1px dashed #e5ebf1;
+}
+
+.kv span {
+    color: var(--muted);
+}
+
+.profile-note {
+    font-size: 0.75rem;
+}
+
+/* ========================================
+   11. TABLES
+======================================== */
+.table-wrap {
+    overflow: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    font-size: 0.72rem;
+    color: #65758b;
+    background: #f7fafc;
+    text-transform: uppercase;
+}
+
+/* ========================================
+   12. DIALOGS
+======================================== */
+dialog {
+    border: 0;
+    border-radius: 14px;
+    max-width: 760px;
+    width: 92%;
+    padding: 0;
+}
+
+dialog::backdrop {
+    background: rgba(5, 13, 27, 0.55);
+}
+
+.dialog-body {
+    padding: 22px;
+    max-height: 80vh;
+    overflow: auto;
+}
+
+/* ========================================
+   13. PAGE HERO
+======================================== */
+.page-hero {
+    height: 148px;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    color: white;
+    padding: 25px 30px;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(7, 22, 30, 0.92),
+            rgba(12, 30, 26, 0.58)
+        ),
+        radial-gradient(
+            circle at 72% 35%,
+            #d2aa5e 0 7%,
+            transparent 8%
+        ),
+        linear-gradient(
+            160deg,
+            #34483d,
+            #b08d51 55%,
+            #415d45
+        );
+    box-shadow: var(--shadow);
+}
+
+.page-hero h1 {
+    font-size: 25px;
+    margin: 11px 0 5px;
+}
+
+.page-hero p {
+    margin: 0;
+    max-width: 700px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Hero Labels */
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(15, 179, 83, 0.2);
+    border: 1px solid rgba(59, 222, 124, 0.55);
+    color: #dfffea;
+    border-radius: 999px;
+    padding: 4px 9px;
+    font-size: 9px;
+    font-weight: 850;
+    text-transform: uppercase;
+}
+
+.hero-tags {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+    font-size: 10px;
+    color: #dbf9e6;
+}
+
+.hero-tags span::before {
+    content: "●";
+    color: #22c966;
+    margin-right: 5px;
+}
+
+/* Section Titles */
+.section-title {
+    font-size: 14px;
+    margin: 0 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.section-title .green {
+    color: #0aa04a;
+}
+
+/* ========================================
+   14. DATA SOURCES AND EMPTY STATES
+======================================== */
+.data-source {
+    font-size: 10px;
+    color: #8191a5;
+}
+
+.data-source a {
+    color: #0b8d43;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.empty {
+    padding: 25px;
+    color: #7c8ca0;
+    text-align: center;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+}
+
+/* ========================================
+   15. RESPONSIVE DESIGN: TABLETS
+======================================== */
+@media (max-width: 900px) {
+    .container {
+        margin-left: 76px;
+        padding: 18px;
+    }
+
+    .app-sidebar {
+        width: 76px;
+        padding: 16px 10px;
+    }
+
+    .side-brand .brand-text,
+    .side-links .side-label,
+    .side-footer {
+        display: none;
+    }
+
+    .side-brand {
+        justify-content: center;
+        margin-left: 0;
+    }
+
+    .side-links a {
+        justify-content: center;
+        padding: 13px;
+    }
+
+    .app-main {
+        margin-left: 76px;
+        padding: 14px;
+    }
+
+    .two-col,
+    .grid-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .page-hero {
+        height: auto;
+        min-height: 148px;
+    }
+}
+
+/* ========================================
+   16. RESPONSIVE DESIGN: MOBILE
+======================================== */
+@media (max-width: 620px) {
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .app-main {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 14px;
+    }
+}
+
+/* ========================================
+   17. PRINT STYLES
+======================================== */
+@media print {
+    .app-sidebar,
+    .no-print {
+        display: none !important;
+    }
+
+    .app-main {
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        background: #fff;
+    }
+}

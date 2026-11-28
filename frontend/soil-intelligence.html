@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgriVision-AI | Soil Intelligence</title>
+<link rel="stylesheet" href="/css/style.css">
+<style>
+.intel-wrap{max-width:1120px;margin:auto}.intel-hero{padding:26px;border-radius:16px;background:linear-gradient(125deg,#123d2c,#1c7950);color:white;margin-bottom:14px}.intel-hero h1{font-size:30px;margin:8px 0}.intel-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.intel-metric{padding:16px}.intel-metric b{display:block;font-size:25px;margin-top:5px;color:#176b45}.intel-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}.intel-card{padding:18px;margin-bottom:12px}.intel-card h2{margin:0 0 12px}.intel-item{padding:12px;border:1px solid #dce9e0;border-radius:10px;margin:8px 0;background:#fbfefc}.intel-item strong{color:#176b45}.intel-tag{font-size:11px;font-weight:700;border-radius:20px;padding:4px 8px;background:#e6f4eb;color:#176b45}.intel-note{font-size:12px;color:#64748b;line-height:1.6}.crop-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.crop-chip{padding:11px;border-radius:9px;background:#f1f7f3}.intel-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.intel-bar{height:9px;background:#e8eee9;border-radius:10px;overflow:hidden}.intel-bar span{display:block;height:100%;background:#29965b}
+.loading-card{padding:24px}
+.section-kicker{font-size:10px;font-weight:800;letter-spacing:1.3px;color:#238354;margin-bottom:8px}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.hero-meta span{background:#ffffff18;border:1px solid #ffffff35;border-radius:9px;padding:9px 12px;font-size:12px}
+.indicator{margin:16px 0}.indicator-head{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px}.indicator-head strong{color:#176b45}.indicator small{display:block;color:#64748b;margin-top:6px;font-size:11px}
+.intel-bar{height:10px;background:#e8eee9;border-radius:10px;overflow:hidden}.intel-bar span{display:block;height:100%;background:linear-gradient(90deg,#7bbd8e,#176b45);border-radius:10px}
+.rank-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rank-row{padding:14px;border:1px solid #dce9e0;border-radius:12px;background:#fbfefc}.rank-name{display:flex;gap:10px;align-items:center}.rank-number{width:27px;height:27px;border-radius:50%;background:#e6f4eb;color:#176b45;display:grid;place-items:center;font-weight:800}.rank-name small,.rank-score small{display:block;color:#64748b;font-size:10px;margin-top:3px}.rank-score{margin:12px 0 7px}.rank-score>b{font-size:22px;color:#176b45}.rank-score .intel-bar{margin-top:6px;height:7px}.rank-reason{font-size:12px;color:#52645a;line-height:1.55;margin:8px 0 0}
+.issue-top{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.intel-item p{font-size:13px;line-height:1.55;margin:8px 0}.limitation-grid{display:grid;grid-template-columns:1fr 2fr;gap:9px;padding:13px;background:#f4f7f5;border-radius:10px;font-size:12px}.limitation-grid span{color:#64748b}.report-footer{text-align:center;padding:14px}
+@media(max-width:760px){.rank-list{grid-template-columns:1fr}.limitation-grid{grid-template-columns:1fr}.hero-meta{display:grid}}
+@media(max-width:760px){.intel-grid{grid-template-columns:repeat(2,1fr)}.intel-columns{grid-template-columns:1fr}.crop-list{grid-template-columns:1fr}.intel-hero h1{font-size:24px}}@media print{#navbar,.no-print{display:none!important}.app-main{margin:0!important;padding:0!important}.intel-card,.intel-hero{break-inside:avoid}.intel-hero{background:#176b45!important;color:white!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header id="navbar"></header>
+<main class="app-main"><div class="app-content intel-wrap">
+<div class="intel-actions no-print"><a class="btn" href="/search-scan">← Back to Scan</a><button class="btn" id="print-report" type="button">Print / Save PDF</button><a class="btn primary" id="download-pdf" href="#">↓ Download PDF Report</a></div>
+<div id="intel-loading" class="card loading-card">Building your soil intelligence report…</div>
+<div id="intel-error" class="hidden"></div>
+<div id="intel-report" class="hidden"></div>
+</div></main>
+<script src="/js/api.js"></script><script src="/js/auth.js"></script><script src="/js/soil-intelligence.js"></script>
+</body></html>

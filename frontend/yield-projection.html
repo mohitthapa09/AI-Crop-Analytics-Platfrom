@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Yield Projection — AgriVision-AI</title>
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <!-- Shared navigation -->
+    <header id="navbar"></header>
+
+    <main class="container">
+
+        <!-- =====================================
+             PAGE HEADING
+        ====================================== -->
+
+        <h1>Yield Projection</h1>
+
+        <!-- =====================================
+             YIELD PROJECTION STATUS
+        ====================================== -->
+
+        <section class="card">
+
+            <span class="badge warn">Not available yet</span>
+
+            <p>
+                <strong>
+                    Yield projection requires historical yield data
+                    or a trained crop-yield model.
+                </strong>
+            </p>
+
+            <p class="muted">
+                The India Soil Dataset contains soil profiles
+                (pH, moisture, soil type, typical crops) but no
+                historical yield records. AgriVision-AI will not
+                fabricate yield numbers.
+            </p>
+
+            <h3>What this page needs to go live</h3>
+
+            <ul>
+                <li>
+                    Historical yield records (crop × year × district)
+                </li>
+                <li>
+                    A trained crop-yield model exposed through a new
+                    <code>/api/yield</code> endpoint
+                </li>
+                <li>
+                    Feature join between saved scans and yield records
+                    via state/city/crop
+                </li>
+            </ul>
+
+            <p class="muted">
+                The page and API layer are structured so the model can
+                be plugged in without touching the rest of the app.
+            </p>
+
+        </section>
+
+        <!-- =====================================
+             DATASET SUITABILITY CONTEXT
+        ====================================== -->
+
+        <section class="card">
+
+            <h3>Meanwhile: real dataset suitability context</h3>
+
+            <div class="grid-3">
+
+                <!-- State selector -->
+                <label for="state">
+                    State / UT
+                    <select id="state">
+                        <option value="">Loading…</option>
+                    </select>
+                </label>
+
+                <!-- City selector -->
+                <label for="city">
+                    City
+                    <select id="city" disabled>
+                        <option value="">Select state first</option>
+                    </select>
+                </label>
+
+                <!-- Search button -->
+                <label style="align-self:end;">
+                    <button
+                        class="btn full"
+                        id="go"
+                        type="button"
+                    >
+                        Show dataset profile
+                    </button>
+                </label>
+
+            </div>
+
+            <!-- Status and error messages -->
+            <div
+                id="msg"
+                class="hidden"
+                role="alert"
+                aria-live="polite"
+            ></div>
+
+            <!-- Dataset profile output -->
+            <div id="result"></div>
+
+        </section>
+
+    </main>
+
+    <!-- =====================================
+         JAVASCRIPT FILES
+    ====================================== -->
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+
+    <!-- =====================================
+         YIELD PROJECTION PAGE LOGIC
+    ====================================== -->
+
+    <script>
+        // Initialize the page after authentication.
+        requireAuth().then(async () => {
+            renderNavbar("yield-projection");
+
+            try {
+                // Load available states.
+                const { states } = await API.getStates();
+
+                el("state").innerHTML =
+                    `<option value="">Select State / UT</option>` +
+                    states.map((state) =>
+                        `<option value="${esc(state)}">${esc(state)}</option>`
+                    ).join("");
+
+            } catch (error) {
+                el("state").innerHTML =
+                    `<option value="">Unable to load states</option>`;
+
+                showAlert("msg", error.message);
+                return;
+            }
+
+            // Load cities when a state is selected.
+            el("state").addEventListener("change", async () => {
+                const state = el("state").value;
+                const citySelect = el("city");
+
+                citySelect.disabled = true;
+                citySelect.innerHTML =
+                    `<option value="">Loading…</option>`;
+
+                el("result").innerHTML = "";
+                hideAlert("msg");
+
+                if (!state) {
+                    citySelect.innerHTML =
+                        `<option value="">Select state first</option>`;
+                    return;
+                }
+
+                try {
+                    const { cities } = await API.getCities(state);
+
+                    citySelect.innerHTML =
+                        `<option value="">Select city</option>` +
+                        cities.map((city) =>
+                            `<option value="${esc(city)}">${esc(city)}</option>`
+                        ).join("");
+
+                    citySelect.disabled = false;
+
+                } catch (error) {
+                    citySelect.innerHTML =
+                        `<option value="">Unable to load cities</option>`;
+
+                    showAlert("msg", error.message);
+                }
+            });
+
+            // Fetch the dataset profile for the selected location.
+            el("go").addEventListener("click", async () => {
+                hideAlert("msg");
+
+                const state = el("state").value;
+                const city = el("city").value;
+
+                // Validate location selection.
+                if (!state || !city) {
+                    return showAlert(
+                        "msg",
+                        "Please select both a state and a city."
+                    );
+                }
+
+                const button = el("go");
+                button.disabled = true;
+                button.textContent = "Loading profile…";
+
+                try {
+                    const { profile } = await API.searchSoil({
+                        state: state,
+                        city: city
+                    });
+
+                    if (!profile) {
+                        throw new Error(
+                            "No dataset profile was returned for this location."
+                        );
+                    }
+
+                    // Display the real dataset profile, not a yield forecast.
+                    el("result").innerHTML =
+                        profileCardHTML(profile) +
+                        `<p class="muted">
+                            Soil context only — no yield figures are simulated.
+                        </p>`;
+
+                } catch (error) {
+                    el("result").innerHTML = "";
+
+                    showAlert(
+                        "msg",
+                        error.message || "Unable to load the dataset profile."
+                    );
+
+                } finally {
+                    button.disabled = false;
+                    button.textContent = "Show dataset profile";
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

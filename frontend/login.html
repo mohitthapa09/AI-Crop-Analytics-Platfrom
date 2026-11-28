@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Sign In — AgriVision AI</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/login.css">
+</head>
+
+<body class="auth-body">
+
+    <main class="auth-wrap">
+
+        <!-- =========================
+             Left: Brand and Overview
+        ========================== -->
+        <section class="auth-brand">
+
+            <div class="auth-logo">
+                <span class="leaf">🌿</span>
+
+                <span>
+                    AgriVision
+                    <span style="color: #38d87a;">AI</span>
+                </span>
+            </div>
+
+            <div class="brand-copy">
+                <span class="eyebrow">
+                    AI-POWERED AGRICULTURAL INTELLIGENCE
+                </span>
+
+                <h1>
+                    Smarter soil.<br>
+                    Clearer decisions.
+                </h1>
+
+                <p>
+                    Search real soil profiles, analyze soil sample images
+                    with a server-side AI key, keep your scan history,
+                    and turn verified profile data into practical reports.
+                </p>
+
+                <!-- Public Dataset Statistics -->
+                <div class="brand-metrics">
+                    <div>
+                        <b id="login-records">—</b>
+                        <span>Soil cases</span>
+                    </div>
+
+                    <div>
+                        <b id="login-states">—</b>
+                        <span>States / UTs</span>
+                    </div>
+
+                    <div>
+                        <b id="login-soils">—</b>
+                        <span>Soil types</span>
+                    </div>
+
+                    <div>
+                        <b>AI</b>
+                        <span>Server protected</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="auth-source">
+                AgriVision AI · dataset-driven field analytics
+            </div>
+        </section>
+
+        <!-- =========================
+             Right: Login Form
+        ========================== -->
+        <section class="auth-panel">
+            <div class="auth-card">
+
+                <div class="auth-icon">🌱</div>
+
+                <h2>Welcome back</h2>
+
+                <div class="auth-sub">
+                    Sign in to your agricultural intelligence workspace.
+                </div>
+
+                <!-- AI Configuration Status -->
+                <div class="engine-status">
+                    <span>AI key status</span>
+                    <b id="engine-status">Checking…</b>
+                </div>
+
+                <!-- Session Notice -->
+                <div
+                    id="notice"
+                    class="alert info hidden"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+                <!-- Login Form -->
+                <form id="login-form" novalidate>
+
+                    <label for="email">
+                        Email Address
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            autocomplete="email"
+                            placeholder="farmer@example.com"
+                            required
+                        >
+                    </label>
+
+                    <label for="password">
+                        Password
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            autocomplete="current-password"
+                            placeholder="Enter your password"
+                            required
+                        >
+                    </label>
+
+                    <button
+                        class="btn primary full"
+                        id="login-btn"
+                        type="submit"
+                    >
+                        Sign In to Dashboard
+                    </button>
+                </form>
+
+                <!-- Login Error Messages -->
+                <div
+                    id="msg"
+                    class="hidden"
+                    role="alert"
+                    aria-live="polite"
+                ></div>
+
+                <div class="auth-divider"></div>
+
+                <!-- Registration -->
+                <div class="register-row">
+                    New to AgriVision?
+                    <a href="/signup">Create your account</a>
+                </div>
+
+                <!-- Alternative Login and Recovery -->
+                <div class="auth-bottom">
+                    <button
+                        class="btn google-btn"
+                        id="google-btn"
+                        type="button"
+                    >
+                        Google Login
+                    </button>
+
+                    <a href="#" id="forgot-link">
+                        Forgot Password?
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JavaScript Dependencies -->
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+
+    <script>
+        /* =========================
+           DOM Helper
+        ========================= */
+
+        const $ = (id) => document.getElementById(id);
+
+        /* =========================
+           Redirect Authenticated Users
+        ========================= */
+
+        redirectIfAuthed();
+
+        /* =========================
+           Load Public Dataset Statistics
+        ========================= */
+
+        (async function loadPublicOverview() {
+            try {
+                const data = await API.publicOverview();
+
+                $("login-records").textContent = data.total_records;
+                $("login-states").textContent = data.total_states;
+                $("login-soils").textContent = data.total_soil_types;
+
+                const configured = Boolean(data.ai_configured);
+
+                $("engine-status").textContent = configured
+                    ? "Ready · key protected"
+                    : "API key not configured";
+
+                $("engine-status").style.color = configured
+                    ? "#0c9946"
+                    : "#a26a00";
+
+            } catch (error) {
+                $("engine-status").textContent = "Backend check needed";
+                $("engine-status").style.color = "#a26a00";
+            }
+        })();
+
+        /* =========================
+           Display Session Notice
+        ========================= */
+
+        const notice = sessionStorage.getItem("av_notice");
+
+        if (notice) {
+            $("notice").textContent = notice;
+            $("notice").classList.remove("hidden");
+
+            sessionStorage.removeItem("av_notice");
+        }
+
+        /* =========================
+           Login Form Submission
+        ========================= */
+
+        $("login-form").addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            hideAlert("msg");
+
+            const email = $("email").value.trim();
+            const password = $("password").value;
+
+            if (!email || !password) {
+                showAlert(
+                    "msg",
+                    "Please enter your email and password."
+                );
+                return;
+            }
+
+            setLoading(
+                "login-btn",
+                true,
+                "Signing in…"
+            );
+
+            try {
+                await API.login(email, password);
+
+                // Redirect after successful authentication.
+                location.replace("/dashboard");
+
+            } catch (error) {
+                showAlert(
+                    "msg",
+                    error.message || "Invalid email or password."
+                );
+
+            } finally {
+                setLoading("login-btn", false);
+            }
+        });
+
+        /* =========================
+           Google Login Placeholder
+        ========================= */
+
+        $("google-btn").addEventListener("click", () => {
+            showAlert(
+                "msg",
+                "Google Sign-In needs OAuth credentials configured on the server.",
+                "info"
+            );
+        });
+
+        /* =========================
+           Forgot Password
+        ========================= */
+
+        $("forgot-link").addEventListener("click", async (event) => {
+            event.preventDefault();
+
+            const email = prompt("Enter your account email:");
+
+            if (!email || !email.trim()) {
+                return;
+            }
+
+            try {
+                await API.forgotPassword(email.trim());
+
+                showAlert(
+                    "msg",
+                    "If that account exists, password-reset instructions have been requested.",
+                    "info"
+                );
+
+            } catch (error) {
+                showAlert(
+                    "msg",
+                    error.message ||
+                        "Unable to request password-reset instructions.",
+                    "info"
+                );
+            }
+        });
+    </script>
+
+</body>
+</html>

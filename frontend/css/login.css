@@ -1,0 +1,320 @@
+
+/* ==============================
+   Authentication Page Background
+================================= */
+.auth-body {
+    min-height: 100vh;
+    background: #08142a;
+}
+
+/* Main Authentication Layout */
+.auth-wrap {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.02fr 0.98fr;
+}
+
+/* ==============================
+   Left Branding Section
+================================= */
+.auth-brand {
+    position: relative;
+    overflow: hidden;
+    padding: 34px 44px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(6, 23, 39, 0.12),
+            rgba(7, 17, 32, 0.82)
+        ),
+        url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=85')
+        center / cover;
+}
+
+.auth-brand::after {
+    content: "";
+    position: absolute;
+    inset: auto -5% 0;
+    height: 45%;
+    background: linear-gradient(
+        180deg,
+        transparent,
+        rgba(4, 13, 25, 0.8)
+    );
+}
+
+/* Logo */
+.auth-logo {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 900;
+    font-size: 23px;
+}
+
+.auth-logo .leaf {
+    font-size: 30px;
+}
+
+/* Branding Text */
+.brand-copy {
+    position: relative;
+    z-index: 2;
+    margin: auto 0;
+    max-width: 620px;
+}
+
+.brand-copy .eyebrow {
+    display: inline-block;
+    padding: 6px 10px;
+    border: 1px solid rgba(108, 244, 156, 0.45);
+    background: rgba(21, 172, 85, 0.18);
+    border-radius: 999px;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 0.08em;
+}
+
+.brand-copy h1 {
+    font-size: 46px;
+    line-height: 1.08;
+    margin: 17px 0 18px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.brand-copy p {
+    font-size: 15px;
+    line-height: 1.75;
+    margin: 0 0 24px;
+    color: #eef5fb;
+    max-width: 600px;
+}
+
+/* Branding Metrics */
+.brand-metrics {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    padding-top: 18px;
+}
+
+.brand-metrics b {
+    display: block;
+    color: #39dc7a;
+    font-size: 24px;
+}
+
+.brand-metrics span {
+    font-size: 9px;
+    color: #d5e0ec;
+}
+
+/* Image Source Text */
+.auth-source {
+    position: relative;
+    z-index: 2;
+    font-size: 9px;
+    color: #cad6e4;
+}
+
+/* ==============================
+   Right Authentication Panel
+================================= */
+.auth-panel {
+    display: grid;
+    place-items: center;
+    padding: 32px;
+    background:
+        radial-gradient(
+            circle at 80% 15%,
+            #172f50,
+            transparent 35%
+        ),
+        #0b1730;
+}
+
+/* Authentication Card */
+.auth-card {
+    width: min(520px, 100%);
+    background: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 22px;
+    padding: 36px;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.28);
+}
+
+/* Authentication Icon */
+.auth-icon {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 18px;
+    background: #d5f8e4;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    font-size: 27px;
+}
+
+/* Headings and Subtitles */
+.auth-card h2 {
+    text-align: center;
+    font-size: 29px;
+    margin: 0 0 7px;
+}
+
+.auth-sub {
+    text-align: center;
+    color: #68758a;
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+
+/* Form Labels and Inputs */
+.auth-card label {
+    font-size: 11px;
+}
+
+.auth-card input {
+    height: 48px;
+    border-radius: 11px;
+    padding: 0 15px;
+    font-size: 14px;
+}
+
+/* Primary Button */
+.auth-card .btn.primary {
+    height: 52px;
+    border-radius: 11px;
+    font-size: 15px;
+    margin-top: 7px;
+}
+
+/* ==============================
+   Authentication Divider
+================================= */
+.auth-divider {
+    height: 1px;
+    background: #edf1f5;
+    margin: 22px 0 14px;
+}
+
+/* Registration Link */
+.register-row {
+    text-align: center;
+    color: #65748a;
+    font-size: 11px;
+}
+
+.register-row a,
+.auth-bottom a {
+    color: #0a9f47;
+    font-weight: 850;
+    text-decoration: none;
+}
+
+/* Bottom Links */
+.auth-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 22px;
+    font-size: 11px;
+}
+
+/* Google Button */
+.google-btn {
+    background: #fff !important;
+    color: #334155 !important;
+}
+
+.google-btn::before {
+    content: "G";
+    font-weight: 900;
+    margin-right: 7px;
+}
+
+/* ==============================
+   Engine Status
+================================= */
+.engine-status {
+    margin: 0 0 18px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f4fbf7;
+    border: 1px solid #d7f0df;
+    font-size: 10px;
+    color: #356247;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.engine-status b {
+    color: #0c9946;
+}
+
+/* Additional Authentication Links */
+.auth-links {
+    display: none;
+}
+
+/* Signup Benefits */
+.signup-points {
+    display: grid;
+    gap: 8px;
+    margin: 18px 0;
+}
+
+.signup-points div {
+    padding: 10px 11px;
+    border: 1px solid #e7edf3;
+    border-radius: 10px;
+    font-size: 10px;
+    color: #64748b;
+}
+
+.signup-points b {
+    color: #17304f;
+}
+
+/* ==============================
+   Responsive Design: Tablets
+================================= */
+@media (max-width: 850px) {
+    .auth-wrap {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-brand {
+        display: none;
+    }
+
+    .auth-panel {
+        min-height: 100vh;
+        padding: 18px;
+    }
+
+    .auth-card {
+        padding: 27px;
+    }
+}
+
+/* ==============================
+   Responsive Design: Mobiles
+================================= */
+@media (max-width: 500px) {
+    .auth-card {
+        padding: 22px;
+    }
+
+    .auth-bottom {
+        flex-direction: column;
+    }
+}
