@@ -1,7 +1,28 @@
+# Environment variables
 .env
+.env.*
+!.env.example
+
+# Python virtual environments
 .venv/
+venv/
+
+# Python cache
 __pycache__/
-*.pyc
-backend/database/*.db
+*.py[cod]
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploaded user files
 backend/uploads/*
 !backend/uploads/.gitkeep
+
+# Database backups
+backend/backup/
+
+# System files
+.DS_Store
+Thumbs.db

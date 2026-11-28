@@ -1,37 +1,40 @@
 # AI Crop Analyze Platform
 
-### AgriVision AI – AI-Powered Agricultural Intelligence Platform
+### AgriVision AI – Agricultural Soil Analysis and Management
 
-**AgriVision AI** is an AI-assisted agricultural intelligence web application developed as part of a Problem-Based Learning (PBL) academic project.
+AgriVision AI is a web application developed as part of our college Problem-Based Learning (PBL) project.
 
-The platform combines soil dataset management, AI-powered soil image analysis, soil profile exploration, crop suitability screening, analytics, and intelligent reporting to help users understand regional soil information and explore agricultural insights.
+The idea behind this project was to build a platform where users can explore soil information, upload soil sample images for AI-assisted analysis, and access useful agricultural information in one place.
 
-## 🔗 Live Demo
-
-👉 **Live Demo:** [You can see the live demo here](PASTE_YOUR_LIVE_DEMO_LINK_HERE)
-
-*Replace the placeholder with your deployed application URL.*
+The application uses a soil dataset covering different locations across India. It also includes image processing, AI integration, data visualization, and a database to manage soil information and user activities.
 
 ---
 
-## 📌 Table of Contents
+## Live Demo
 
-1. Project Overview
-2. Objectives
-3. Key Features
-4. How the Application Works
-5. Technology Stack
-6. AI & Image Processing
-7. Soil Intelligence System
-8. Dashboard & Analytics
-9. Database & Data Management
-10. Project Structure
-11. Installation & Setup
-12. Environment Configuration
-13. Running the Application
-14. API Overview
-15. Important Limitations
-16. Future Improvements
+**You can view the live application here:** - 
+
+---
+
+## Table of Contents
+
+1. [Project Overview](#1-project-overview)
+2. [Project Team & Contributors](#2-project-team--contributors)
+3. [Project Objectives](#3-project-objectives)
+4. [Features](#4-features)
+5. [How It Works](#5-how-it-works)
+6. [Technologies Used](#6-technologies-used)
+7. [AI and Image Processing](#7-ai-and-image-processing)
+8. [Soil Intelligence Report](#8-soil-intelligence-report)
+9. [Database and Dataset](#9-database-and-dataset)
+10. [Project Structure](#10-project-structure)
+11. [Installation and Setup](#11-installation-and-setup)
+12. [Environment Configuration](#12-environment-configuration)
+13. [Running the Application](#13-running-the-application)
+14. [API Endpoints](#14-api-endpoints)
+15. [Project Limitations](#15-project-limitations)
+16. [Future Improvements](#16-future-improvements)
+17. [Conclusion](#17-conclusion)
 
 ---
 
@@ -41,70 +44,126 @@ The platform combines soil dataset management, AI-powered soil image analysis, s
 
 **Application Name:** AgriVision AI
 
-AgriVision AI is designed to bring soil-related information and AI-assisted image analysis together in one web-based platform.
+**Project Category:** Problem-Based Learning (PBL)
 
-The application allows users to create accounts, explore soil profiles using location-based filters, upload soil sample images, receive AI-generated visual observations, view regional soil characteristics, and generate detailed Soil Intelligence Reports.
+AgriVision AI was developed to make soil-related information easier to access and understand.
 
-The system uses an included India Soil Dataset stored in an Excel workbook and a local SQLite database to manage soil information and user activities.
+Users can search for soil information based on their location, upload soil images, view AI-generated observations, and explore agricultural data through an interactive dashboard.
 
-AI-based image analysis is integrated through the OpenRouter API, while OpenCV is used for image-quality detection and enhancement.
+The application also includes a Soil Intelligence section that brings together image observations and information from the regional soil dataset.
 
-The application also provides analytics dashboards, historical scan records, crop references, farming guidance, and marketplace listing generation.
+Some of the main parts of the project include:
 
-## 2. Objectives
+- Searching soil information by state, city, crop, and soil type.
+- Uploading soil images for AI-assisted analysis.
+- Viewing regional soil information, including pH and moisture values.
+- Exploring crop references and indicative crop suitability.
+- Viewing soil-related analytics and charts.
+- Saving previous searches and soil scans.
+- Generating soil reports in PDF format.
+- Creating agricultural product listings.
 
-The main objectives of this project are:
+The project uses Python and Flask for the backend, HTML, CSS, and JavaScript for the frontend, and SQLite to store application data.
 
-- To develop an AI-assisted agricultural intelligence platform.
-- To make regional soil information easier to access.
-- To analyze uploaded soil sample images using an AI vision model.
-- To identify visible image characteristics and provide AI-generated observations.
-- To explore regional soil pH, moisture, soil types, and typical crops.
-- To provide dataset-based soil improvement guidance.
-- To generate crop suitability screening results using explainable indicators.
-- To maintain user accounts, scan history, and search history.
-- To visualize agricultural dataset information through charts and reports.
-- To generate downloadable Soil Intelligence Reports.
+---
 
-## 3. Key Features
+## 2. Project Team & Contributors
 
-### A. User Authentication
+This project was developed by two active contributors, with responsibilities divided across frontend development, database management, and backend development.
 
-- User registration and login.
+| Name | Role | GitHub | LinkedIn |
+|---|---|---|---|
+| Mohit Thapa | Frontend Developer & Database Management | [GitHub](https://github.com/mohitthapa09) | [LinkedIn](https://www.linkedin.com/in/mohit-thapa-5a666a377/) |
+| Bhumika Bisht | Backend Developer | [GitHub](https://github.com/bhumikabisht00) | [LinkedIn](https://www.linkedin.com/in/bhumika-bisht-174506377/) |
+
+### Team Responsibilities
+
+**Mohit Thapa – Frontend Developer & Database Management**
+
+Main responsibilities:
+
+- Designed and developed the frontend of AgriVision AI.
+- Created web pages using HTML5 and CSS3.
+- Added interactive features using JavaScript.
+- Worked on the dashboard, navigation, and overall user interface.
+- Developed the soil search, image scanning, analytics, history, and report interfaces.
+- Connected frontend pages with backend API services.
+- Worked on the SQLite database and its integration with the application.
+- Managed and organized the India Soil Dataset.
+- Worked on importing and storing soil records in the database.
+- Handled the presentation and retrieval of dataset information across different application sections.
+
+**Bhumika Bisht – Backend Developer**
+
+Main responsibilities:
+
+- Worked on backend development using Python and Flask.
+- Developed backend functionality for the application.
+- Worked on API endpoints and frontend-backend communication.
+- Handled backend request processing and application logic.
+- Worked on user authentication and session management.
+- Contributed to the soil image scanning and analysis workflow.
+- Worked on backend integration with the OpenRouter API.
+
+---
+
+## 3. Project Objectives
+
+The main purpose of this project was to create a working agricultural application that brings soil information and AI-based image analysis together.
+
+The objectives were to:
+
+- Make regional soil information easier to search.
+- Allow users to upload soil sample images.
+- Use AI to identify whether an uploaded image appears to contain soil and describe its visible characteristics.
+- Organize soil information in a structured database.
+- Display regional soil pH, moisture, and soil-type information.
+- Provide basic crop suitability screening.
+- Present agricultural data through charts and analytics.
+- Maintain user accounts and previous activities.
+- Generate reports that help users understand the available information.
+
+---
+
+## 4. Features
+
+### A. User Registration and Login
+
+Users can create an account and log in to access the application.
+
+The authentication system includes:
+
+- User registration.
+- Login and logout.
 - Session-based authentication.
-- Secure password hashing.
-- Logout functionality.
+- Password hashing.
 - User profile management.
 - Password change functionality.
-- Protected dashboard and application pages.
 
-### B. Agricultural Dashboard
+### B. Dashboard
 
-The dashboard provides an overview of available agricultural information.
+The dashboard provides an overview of the available agricultural information.
 
-It includes:
+It displays details such as:
 
 - Total soil records.
 - States and Union Territories covered.
 - Available soil types.
-- Location and crop coverage.
-- Recent soil scan activity.
-- Latest search activity.
+- Location coverage.
+- Crop-related dataset information.
 
 ### C. Farm Metadata Search
 
-Users can explore the included India Soil Dataset using different filters.
+Users can search the included soil dataset using different filters.
 
 Available filters include:
 
-- State / Union Territory.
+- State or Union Territory.
 - City.
 - Crop.
 - Soil type.
 
-The application retrieves matching soil profiles from the SQLite database.
-
-The displayed information can include:
+After selecting the filters, the application displays matching soil information, such as:
 
 - Soil type.
 - Minimum, maximum, and average pH.
@@ -113,13 +172,13 @@ The displayed information can include:
 - Moisture classification.
 - Typical crops associated with the selected location.
 
-Search activities are recorded in the user's search history.
+Search activity is also saved in the user's history.
 
 ### D. AI Soil Image Analysis
 
-Users can upload a soil sample image for AI-assisted visual analysis.
+Users can upload a soil sample image to receive AI-assisted visual observations.
 
-Supported image formats:
+Supported formats:
 
 - JPG
 - JPEG
@@ -128,332 +187,242 @@ Supported image formats:
 
 Maximum upload size: 8 MB.
 
-The system:
+The application checks the uploaded image and processes it before sending it to the configured OpenRouter vision model.
 
-1. Validates the uploaded image.
-2. Checks its image quality.
-3. Detects potentially blurry images using OpenCV.
-4. Enhances blurry images when required.
-5. Sends the image to the configured OpenRouter vision model.
-6. Receives AI-generated visual observations and a confidence score.
-7. Checks whether the uploaded image appears to contain soil.
-8. Saves the completed scan and its associated results.
+The AI response can include:
 
-AI observations may describe visible characteristics such as colour, texture, and other visual features.
+- Whether the image appears to contain soil.
+- A confidence score.
+- Visible soil colour.
+- Texture observations.
+- Other visible characteristics.
 
 ### E. Soil Intelligence Report
 
-After a successful scan, users can access a dedicated Soil Intelligence Report.
+After a successful soil scan, users can open a detailed Soil Intelligence Report.
 
-The report provides:
+It brings together the AI's image observations and the regional information available in the dataset.
 
-- AI image classification confidence.
-- Visual observations from the uploaded image.
-- Regional soil profile information.
+The report includes:
+
+- A summary of the scan.
+- AI-generated visual observations.
+- Regional soil information.
 - pH and moisture indicators.
-- Crop suitability screening.
+- Indicative crop screening.
 - Potential soil-related issues.
-- Evidence-based interpretations.
-- Recommended field checks.
-- Prioritized soil improvement actions.
-- General dataset-based farming guidance.
+- Suggested field checks.
+- Soil improvement actions.
 
-Users can download the report as a PDF or use the browser's print/save as PDF functionality.
+Users can also download the report as a PDF.
 
 ### F. Crop Suitability Screening
 
-The platform provides indicative crop screening based on:
+The application provides an indicative screening of crops using available regional information.
 
-- Crops listed in the selected regional soil dataset.
-- Regional average pH.
+It considers:
+
+- Crops listed for the selected location.
+- Regional average soil pH.
 - Regional average moisture.
-- Broad crop-specific pH and moisture screening ranges.
+- Broad crop-specific pH and moisture reference ranges.
 
-Where sufficient information is available, the application calculates an indicative screening score and displays an explanation.
+Where sufficient information is available, the application displays a screening score along with an explanation.
 
-These scores are screening indicators, not scientifically validated crop yield predictions.
+These scores are only indicative. They should not be treated as scientifically verified crop predictions.
 
-### G. Analytics & Data Visualization
+### G. Analytics and Charts
 
-The Analytics section presents agricultural dataset information through interactive charts.
+The Analytics section helps users understand the information stored in the soil dataset.
 
 It includes:
 
 - Soil type distribution.
 - Soil pH classification.
 - Soil moisture classification.
-- State-wise coverage.
+- State-wise dataset coverage.
 - Crop-related statistics.
-- Filter-based agricultural analytics.
+- Filter-based analytics.
 
-Chart.js is used to display the visualizations.
+Chart.js is used to display the charts.
 
-The charts use actual records from the included dataset rather than fabricated yield statistics.
+### H. Scan and Search History
 
-### H. Scan & Search History
+Users can revisit their previous application activities.
 
-Users can access their previous activities.
-
-The History section provides:
+The History section includes:
 
 - Previous soil scans.
 - Previous soil searches.
 - Scan dates.
 - Selected locations.
-- Associated scan information.
-- Saved AI observations and analysis results.
+- Saved AI observations.
+- Related soil information.
 
-Search history and scan history are stored separately in the database and displayed together in the History interface.
+### I. Crop Reference
 
-### I. Crop & Farming Reference
+The Crop Reference section provides useful crop-related information.
 
-The application includes a reference section with:
+It includes:
 
-- Major crop information.
-- Crop reference cards.
-- Farming-related information.
-- External educational and reading resources.
+- Crop information cards.
+- Crop images.
+- External educational resources.
+- General agricultural references.
 
 ### J. Marketplace Ad Generator
 
-The Marketplace section helps users prepare agricultural product listing content.
+The Marketplace section helps users prepare agricultural product listings.
 
-Users can provide information such as:
+Users can enter details such as crop name, farm size, price, location, and contact information.
 
-- Crop name.
-- Farm size.
-- Price.
-- State.
-- City.
-- Contact information.
+The application generates three editable listing formats. Users can copy or save the generated content.
 
-The application generates three editable marketplace listing formats.
-
-Users can copy or save the generated listing content.
-
-This feature generates listing text; it does not automatically publish listings to an external marketplace.
-
-### K. Additional Features
-
-- User profile management.
-- Detailed analytics reports.
-- Historical scan comparison.
-- Regional soil recommendations.
-- Automatic SQLite database snapshots.
-- Excel backup exports.
-- Responsive agricultural dashboard interface.
+It prepares listing text but does not automatically publish it on external marketplaces.
 
 ---
 
-## 4. How the Application Works
+## 5. How It Works
 
-The application follows a connected workflow between the frontend, Flask backend, SQLite database, image-processing services, and AI API.
+The application follows a simple workflow.
 
-### Step 1 – User Registration
+**Step 1 – Create an Account**
 
-A new user creates an account using their name, email address, and password.
+Users register and log in to access their dashboard.
 
-The backend validates the information and stores the account in the SQLite database.
+**Step 2 – Explore Soil Information**
 
-Passwords are stored as hashes rather than plain text.
+Users can select their state, city, crop, or soil type to find matching information from the included dataset.
 
-### Step 2 – Login and Dashboard
+**Step 3 – Upload a Soil Image**
 
-After successful authentication, the user enters the AgriVision AI dashboard.
+Users upload a soil sample image in one of the supported formats.
 
-The dashboard retrieves agricultural dataset statistics and the user's recent activity.
+**Step 4 – Image Processing**
 
-### Step 3 – Search Soil Information
+The backend checks image quality using OpenCV. Images identified as potentially blurry can be enhanced before AI analysis.
 
-The user opens the Farm Metadata Search section and selects a state, city, crop, or soil type.
+**Step 5 – AI Analysis**
 
-The Flask backend retrieves matching information from the SQLite database.
+The image is sent to the configured OpenRouter vision model. The model returns information about the visible image characteristics and whether it appears to contain soil.
 
-The application displays the corresponding regional soil profile.
+**Step 6 – View Soil Information**
 
-### Step 4 – Upload Soil Image
+The application retrieves regional soil information from the SQLite database when location details are available.
 
-The user selects and uploads a soil sample image.
+**Step 7 – Generate the Report**
 
-The backend checks the file format, size, and image quality.
+The Soil Intelligence module combines the AI observations with regional dataset information to prepare a report.
 
-### Step 5 – Image Quality Processing
+**Step 8 – Save the Results**
 
-OpenCV checks image sharpness using Laplacian variance.
+The scan and its associated information are stored in the database. Users can view their previous activities in the History section.
 
-If an image is identified as potentially blurry, the system applies image enhancement operations, including:
+---
+
+## 6. Technologies Used
+
+The project uses the following technologies:
+
+### Frontend
+
+| Technology | Usage |
+|---|---|
+| HTML5 | Creating web pages |
+| CSS3 | Page styling and layouts |
+| JavaScript | Interactive features and API communication |
+| Chart.js | Charts and data visualization |
+
+### Backend
+
+| Technology | Usage |
+|---|---|
+| Python | Backend programming |
+| Flask | Web application and API development |
+| Flask-CORS | Cross-origin request configuration |
+| SQLite | Database management |
+| Python-dotenv | Environment configuration |
+| Requests | API communication |
+
+### AI and Image Processing
+
+| Technology | Usage |
+|---|---|
+| OpenRouter API | Connecting to a vision-capable AI model |
+| OpenCV | Image processing |
+| NumPy | Image array operations |
+| Laplacian Variance | Checking image sharpness |
+| CLAHE | Improving image contrast |
+
+### Data and Reporting
+
+| Technology | Usage |
+|---|---|
+| Pandas | Dataset processing |
+| Excel (XLSX) | Soil dataset storage |
+| OpenPyXL | Excel file operations |
+| ReportLab | Generating PDF reports |
+| SQLite | Storing application information |
+
+---
+
+## 7. AI and Image Processing
+
+AI integration is used for analysing uploaded soil images and generating visual observations.
+
+Before sending an image for analysis, the application checks its quality using OpenCV.
+
+### Image Quality Checking
+
+The application uses Laplacian variance to estimate image sharpness and identify potentially blurry images.
+
+### Image Enhancement
+
+When an image needs enhancement, the system can apply:
 
 - Noise reduction.
 - CLAHE-based contrast enhancement.
 - Image sharpening.
 
-The processed image is then used for AI analysis.
+### AI Integration
 
-### Step 6 – AI Image Analysis
+The application uses the OpenRouter API to communicate with a configured vision-capable model.
 
-The backend sends the image to the configured OpenRouter vision model.
-
-The AI service returns structured information containing:
-
-- Whether the image appears to contain soil.
-- Image classification confidence.
-- Visible image observations.
-
-Images that fail the soil-image classification or configured confidence threshold are rejected.
-
-### Step 7 – Regional Soil Information
-
-When the user provides a state and city, the application retrieves the corresponding soil profile from its dataset.
-
-This information is kept separate from the AI's visual observations.
-
-### Step 8 – Soil Intelligence Generation
-
-The platform combines the saved scan information, visual observations, and available regional dataset information to build a Soil Intelligence Report.
-
-The report includes crop screening, potential issue reviews, and recommended actions.
-
-### Step 9 – Save and View Results
-
-The application stores the scan details and AI analysis in SQLite.
-
-The user can revisit previous results through the History section and download the Soil Intelligence PDF.
-
----
-
-## 5. Technology Stack
-
-### Frontend
-
-| Technology | Purpose |
-|---|---|
-| HTML5 | Application structure |
-| CSS3 | Styling and responsive interface |
-| JavaScript | Frontend functionality and API communication |
-| Chart.js | Data visualization |
-
-### Backend
-
-| Technology | Purpose |
-|---|---|
-| Python | Main backend programming language |
-| Flask | Web application and REST API |
-| Flask-CORS | Cross-origin request configuration |
-| SQLite | Database management |
-| Python-dotenv | Environment configuration |
-| Requests | OpenRouter API communication |
-
-### AI & Image Processing
-
-| Technology | Purpose |
-|---|---|
-| OpenRouter API | AI vision model integration |
-| OpenCV | Image processing and blur detection |
-| NumPy | Image array operations |
-| Laplacian Variance | Image sharpness assessment |
-| CLAHE | Local contrast enhancement |
-
-### Data Management & Reporting
-
-| Technology | Purpose |
-|---|---|
-| Pandas | Dataset processing |
-| Excel / XLSX | India Soil Dataset |
-| OpenPyXL | Excel reading and writing |
-| ReportLab | PDF report generation |
-| SQLite | Persistent application data |
-
----
-
-## 6. AI & Image Processing
-
-The project integrates AI-based image understanding with traditional image processing techniques.
-
-### Image Blur Detection
-
-The system uses OpenCV's Laplacian variance method to estimate image sharpness.
-
-A configured threshold is used to identify potentially blurry images.
-
-Images with a blur score below the threshold are marked for enhancement.
-
-### Image Enhancement
-
-When enhancement is required, the application performs:
-
-1. Colour image denoising.
-2. CLAHE-based local contrast improvement.
-3. Unsharp masking for sharpening.
-4. Image encoding in the original supported format.
-
-### OpenRouter AI Integration
-
-The OpenRouter API connects the Flask backend to a configurable vision-capable AI model.
-
-The AI receives the uploaded soil image and returns a structured JSON response.
-
-The response contains:
+The model returns a structured response containing:
 
 - `is_soil`
 - `confidence`
 - `observations`
 
-The API key is configured on the backend and is not placed inside frontend JavaScript files.
+The backend checks the response and applies the configured minimum confidence threshold.
+
+The API key is maintained on the backend rather than exposed in frontend JavaScript.
 
 ---
 
-## 7. Soil Intelligence System
+## 8. Soil Intelligence Report
 
-The Soil Intelligence module is an important component of AgriVision AI.
+The Soil Intelligence section is designed to make the results of a soil scan easier to understand.
 
-It combines two separate information sources:
+It uses two separate sources of information:
 
-**1. AI Visual Analysis**
+**AI image observations:** Information about visible characteristics in the uploaded image.
 
-Information obtained from the uploaded image, such as visible colour, texture, and other observable characteristics.
+**Regional soil dataset:** Existing soil information associated with the selected location.
 
-**2. Regional Soil Dataset**
+The report displays these separately so that users can understand which information came from the image analysis and which came from the dataset.
 
-Location-based reference information, including soil type, pH, moisture, and typical crops.
+It also includes crop screening, possible soil-related issues, suggested field checks, and a prioritized improvement plan.
 
-Using these sources, the application builds a structured report containing:
-
-- Executive summary.
-- Visual evidence.
-- Regional soil profile.
-- Crop screening.
-- Potential issues.
-- Recommended field checks.
-- Soil improvement action plan.
-- Limitations and guidance.
-
-The report is available through the application and as a downloadable PDF.
+A downloadable PDF version is available.
 
 ---
 
-## 8. Dashboard & Analytics
+## 9. Database and Dataset
 
-The dashboard and analytics modules help users understand the available soil dataset.
+The application uses SQLite to store user accounts, soil information, scan records, search history, and analysis results.
 
-The packaged dataset contains:
-
-| Dataset Information | Available Records |
-|---|---:|
-| Soil-location records | 155 |
-| States / Union Territories | 36 |
-| Soil types | 8 |
-
-These figures represent the dataset version included with this project.
-
-The platform uses actual database records to generate agricultural statistics and visualizations.
-
----
-
-## 9. Database & Data Management
-
-The project uses SQLite for storing application information.
-
-The primary database file is:
+### Database Location
 
 `database/agrivision.db`
 
@@ -461,35 +430,43 @@ The primary database file is:
 
 | Table | Purpose |
 |---|---|
-| users | Stores registered user accounts |
-| soil_data | Stores regional soil profiles |
-| soil_scans | Stores uploaded soil scan records |
-| search_history | Stores previous search activities |
-| analysis_results | Stores AI observations, confidence scores, and recommendations |
+| users | User account information |
+| soil_data | Regional soil records |
+| soil_scans | Uploaded soil scan records |
+| search_history | Previous search activities |
+| analysis_results | AI observations and associated results |
 
-### Dataset Integration
+### India Soil Dataset
 
-The project includes:
+The project includes an Excel workbook:
 
 `data/India_Soil_Dataset.xlsx`
 
-The workbook contains a sheet named `Soil Data` used by the dataset importer.
+The workbook contains a sheet named `Soil Data`, which is used by the dataset import script.
 
-The Python import script processes the Excel information and inserts or updates records in SQLite.
+The included dataset version contains:
 
-### Automatic Backup System
+| Information | Count |
+|---|---:|
+| Soil-location records | 155 |
+| States and Union Territories | 36 |
+| Soil types | 8 |
 
-The backend includes an automatic backup service.
+These figures describe the dataset included with the project.
 
-After supported database modifications, the system creates SQLite snapshots and Excel exports.
+The data is imported into SQLite using:
 
-Backup files are stored inside:
+`python scripts/import_dataset.py`
+
+### Database Backup
+
+The backend also includes a backup system that creates SQLite snapshots and Excel exports after supported database changes.
+
+The generated files are stored in:
 
 `backend/backup/`
 
-The backup system covers user records, soil data, scan history, analysis results, and search history.
-
-**Important:** Backup files contain private account and application information. Keep them out of public repositories.
+These files can contain private user and application information, so they should not be shared publicly.
 
 ---
 
@@ -497,6 +474,10 @@ The backup system covers user records, soil data, scan history, analysis results
 
 ```text
 AI-Crop-Analytics-Platfrom/
+│
+├── README.md
+├── .gitignore
+├── .env.example
 │
 ├── backend/
 │   ├── app.py
@@ -507,86 +488,68 @@ AI-Crop-Analytics-Platfrom/
 │   ├── requirements.txt
 │   │
 │   ├── routes/
-│   │   ├── auth.py
-│   │   ├── soil.py
-│   │   ├── scan.py
 │   │   ├── analytics.py
+│   │   ├── auth.py
 │   │   ├── intelligence.py
 │   │   ├── report.py
+│   │   ├── scan.py
+│   │   ├── soil.py
 │   │   └── user.py
 │   │
 │   ├── services/
 │   │   ├── ai_service.py
+│   │   ├── backup_service.py
 │   │   ├── blur_detection.py
+│   │   ├── blur_service.py
 │   │   ├── image_enhancement.py
 │   │   ├── intelligence_service.py
-│   │   ├── soil_service.py
-│   │   └── backup_service.py
+│   │   └── soil_service.py
 │   │
 │   ├── uploads/
 │   └── backup/
 │
 ├── data/
-│   └── India_Soil_Dataset.xlsx
+│   ├── India_Soil_Dataset.xlsx
+│   ├── DATASET_STATUS.txt
+│   └── README.txt
 │
 ├── database/
 │   └── agrivision.db
 │
 ├── frontend/
 │   ├── css/
-│   │   ├── style.css
-│   │   ├── dashboard.css
-│   │   └── login.css
-│   │
 │   ├── js/
-│   │   ├── api.js
-│   │   ├── auth.js
-│   │   ├── dashboard.js
-│   │   ├── search.js
-│   │   ├── scan.js
-│   │   ├── analytics.js
-│   │   ├── history.js
-│   │   ├── profile.js
-│   │   ├── crop-reference.js
-│   │   └── soil-intelligence.js
-│   │
-│   ├── login.html
-│   ├── signup.html
-│   ├── dashboard.html
-│   ├── search-scan.html
 │   ├── analytics.html
-│   ├── history.html
-│   ├── soil-intelligence.html
-│   ├── recommendations.html
 │   ├── crop-reference.html
+│   ├── dashboard.html
+│   ├── export-report.html
+│   ├── historical-comparison.html
+│   ├── history.html
+│   ├── login.html
 │   ├── marketplace.html
 │   ├── profile.html
-│   ├── historical-comparison.html
-│   ├── yield-projection.html
-│   └── export-report.html
+│   ├── recommendations.html
+│   ├── search-scan.html
+│   ├── signup.html
+│   ├── soil-intelligence.html
+│   └── yield-projection.html
 │
-├── scripts/
-│   └── import_dataset.py
-│
-├── .env.example
-├── .gitignore
-└── README.md
+└── scripts/
+    └── import_dataset.py
 ```
 
 ---
 
-## 11. Installation & Setup
+## 11. Installation and Setup
 
-Follow these steps to run AgriVision AI on your local computer.
+Follow these steps to run the project on your local computer.
 
-### Prerequisites
-
-Install the following:
+### Requirements
 
 - Python 3.x
 - Git
-- A modern web browser
-- Internet connection for OpenRouter AI analysis
+- A web browser
+- Internet connection for AI image analysis
 
 ### Step 1 – Clone the Repository
 
@@ -594,13 +557,13 @@ Install the following:
 git clone https://github.com/mohitthapa09/AI-Crop-Analytics-Platfrom.git
 ```
 
-Navigate into the project folder:
+### Step 2 – Open the Project Folder
 
 ```bash
 cd AI-Crop-Analytics-Platfrom
 ```
 
-### Step 2 – Create a Virtual Environment
+### Step 3 – Create a Virtual Environment
 
 ```bash
 python -m venv .venv
@@ -612,7 +575,7 @@ Activate it in Windows PowerShell:
 .\.venv\Scripts\Activate.ps1
 ```
 
-### Step 3 – Install Dependencies
+### Step 4 – Install Dependencies
 
 ```bash
 python -m pip install --upgrade pip
@@ -622,62 +585,56 @@ python -m pip install --upgrade pip
 pip install -r backend\requirements.txt
 ```
 
-This installs the Python dependencies required by the backend.
+### Step 5 – Configure the Environment File
 
-### Step 4 – Configure Environment Variables
-
-Copy the environment example file:
+Copy the backend environment example:
 
 ```powershell
 Copy-Item backend\.env.example backend\.env
 ```
 
-Open `backend/.env` and configure your API key and secret.
+Open `backend/.env` and add your configuration.
 
-### Step 5 – Import the Soil Dataset
+### Step 6 – Import the Soil Dataset
 
-The project includes the India Soil Dataset Excel workbook.
-
-Run:
+Run the following command from the project root:
 
 ```bash
 python scripts\import_dataset.py
 ```
 
-The script imports the workbook into the SQLite database.
+This imports the Excel dataset into the SQLite database.
 
-It can also be run again when you need to update the dataset.
-
-### Step 6 – Start the Application
-
-Run the Flask application from the project root:
+### Step 7 – Start the Application
 
 ```bash
 python backend\app.py
 ```
 
-### Step 7 – Open AgriVision AI
+### Step 8 – Open the Application
 
 Open your browser and visit:
 
-**http://127.0.0.1:5000/login**
+```text
+http://127.0.0.1:5000/login
+```
 
-Register a new account or log in to start using the application.
+Register an account or log in to use AgriVision AI.
 
 ---
 
 ## 12. Environment Configuration
 
-The backend requires environment variables for authentication and optional AI image analysis.
+The backend uses environment variables for application configuration and AI integration.
 
-Example configuration:
+Example `backend/.env` configuration:
 
 ```env
 SECRET_KEY=your_long_random_secret_key
 
 OPENROUTER_API_KEY=your_openrouter_api_key
 
-OPENROUTER_MODEL=your_vision_capable_model
+OPENROUTER_MODEL=openai/gpt-4o-mini
 
 MIN_SOIL_CONFIDENCE=0.60
 
@@ -688,95 +645,111 @@ CORS_ORIGINS=*
 FLASK_DEBUG=0
 ```
 
-### Environment Variable Details
+### Configuration Details
 
 | Variable | Purpose |
 |---|---|
 | SECRET_KEY | Flask session security |
 | OPENROUTER_API_KEY | OpenRouter API authentication |
-| OPENROUTER_MODEL | Configured AI vision model |
-| MIN_SOIL_CONFIDENCE | Minimum acceptable soil classification confidence |
-| DATABASE_URL | Optional database path configuration |
-| CORS_ORIGINS | Allowed cross-origin frontend origins |
-| FLASK_DEBUG | Flask debug mode |
+| OPENROUTER_MODEL | AI model configuration |
+| MIN_SOIL_CONFIDENCE | Minimum image classification confidence |
+| DATABASE_URL | Optional database path |
+| CORS_ORIGINS | Allowed cross-origin origins |
+| FLASK_DEBUG | Flask debug setting |
 
-**Important:** Select an OpenRouter model that supports image input. The AI image analysis feature requires a valid API key and an available vision-capable model.
+Use a vision-capable model for image analysis.
 
-The application can be used for its dataset-based features without configuring the AI key, but AI image analysis will require it.
-
-Never upload your actual `.env` file or API credentials to GitHub.
+The actual `.env` file contains private configuration and should never be uploaded to a public GitHub repository.
 
 ---
 
-## 13. API Overview
+## 13. Running the Application
 
-The Flask backend exposes API endpoints for communication between the frontend and database.
+After installing the dependencies and configuring the environment:
 
-| API Endpoint | Purpose |
-|---|---|
-| `/api/auth/signup` | User registration |
-| `/api/auth/login` | User login |
-| `/api/auth/logout` | User logout |
-| `/api/auth/me` | Current user information |
-| `/api/soil/states` | Available states |
-| `/api/soil/cities` | Cities by state |
-| `/api/soil/types` | Available soil types |
-| `/api/soil/crops` | Available crops |
-| `/api/soil/search` | Search soil profiles |
-| `/api/soil/recommendations` | Dataset-based recommendations |
-| `/api/scan/upload` | Upload and analyze soil image |
-| `/api/scans` | Retrieve scan history |
-| `/api/analytics` | Agricultural analytics |
-| `/api/intelligence/{scan_id}` | Retrieve Soil Intelligence report |
-| `/api/intelligence/{scan_id}/pdf` | Download Soil Intelligence PDF |
-| `/api/user/profile` | User profile management |
-| `/api/health` | Backend health check |
+1. Activate the Python virtual environment.
+2. Make sure the soil dataset is available.
+3. Run the dataset import script if needed.
+4. Start the Flask application.
+5. Open `http://127.0.0.1:5000/login` in your browser.
 
-Most user-specific application endpoints require an authenticated session.
+The Flask server handles both the frontend pages and backend API requests.
 
 ---
 
-## 14. Important Limitations
+## 14. API Endpoints
 
-The following limitations are important for understanding the actual capabilities of the project.
+The backend provides API endpoints for different application features.
 
-1. **Image Analysis:** AI analysis is limited to visible observations from uploaded images. It does not directly measure soil pH, moisture, NPK, organic carbon, or salinity.
+| Endpoint | Method | Purpose |
+|---|---|---|
+| `/api/health` | GET | Backend health check |
+| `/api/auth/signup` | POST | User registration |
+| `/api/auth/login` | POST | User login |
+| `/api/auth/logout` | POST | User logout |
+| `/api/auth/me` | GET | Current user information |
+| `/api/soil/states` | GET | Available states |
+| `/api/soil/cities` | GET | Available cities |
+| `/api/soil/types` | GET | Available soil types |
+| `/api/soil/crops` | GET | Available crops |
+| `/api/soil/search` | GET | Soil information search |
+| `/api/soil/recommendations` | GET | Soil recommendations |
+| `/api/soil/history` | GET | Search history |
+| `/api/scan/upload` | POST | Upload soil image |
+| `/api/scans` | GET | Retrieve scan history |
+| `/api/analytics` | GET | Agricultural analytics |
+| `/api/intelligence/{scan_id}` | GET | Soil Intelligence report |
+| `/api/intelligence/{scan_id}/pdf` | GET | Download PDF report |
+| `/api/export/{scan_id}` | GET | Export scan report |
+| `/api/user/profile` | GET / PUT | User profile |
+| `/api/user/password` | POST | Change password |
 
-2. **Regional Soil Data:** The pH and moisture values shown in the application are reference values from the selected regional dataset, not live measurements of the uploaded soil sample.
-
-3. **Crop Screening:** Crop suitability scores are indicative heuristic screening results based on broad pH/moisture ranges. They are not scientifically validated crop suitability predictions.
-
-4. **Yield Projection:** Actual yield forecasting is not currently implemented because the included dataset does not contain historical crop-yield records.
-
-5. **Historical Comparison:** Historical comparison uses saved scans and associated regional dataset profiles. It does not represent measured changes in the soil over time.
-
-6. **AI Accuracy:** AI-generated visual observations may not always be accurate. Important agricultural decisions should be supported by laboratory soil testing and professional agricultural guidance.
-
-7. **Password Recovery:** Automated password-reset emails are not configured in the current version.
-
----
-
-## 15. Future Improvements
-
-Possible future improvements include:
-
-- Integration of verified historical crop-yield datasets.
-- Advanced machine learning models for crop suitability.
-- Integration with live weather and agricultural information services.
-- More comprehensive soil nutrient analysis through laboratory data integration.
-- Enhanced AI-powered agricultural recommendations.
-- Regional language support.
-- Improved agricultural analytics and predictive reporting.
-- Deployment with production-grade authentication and infrastructure.
+Most user-specific endpoints require an authenticated session.
 
 ---
 
-## 16. Conclusion
+## 15. Project Limitations
 
-AgriVision AI demonstrates how AI integration, image processing, database management, and web development can be combined to build an agricultural intelligence platform.
+There are a few things to keep in mind when using the application:
 
-The project brings together regional soil dataset exploration, AI-assisted soil image analysis, image enhancement, crop screening, agricultural analytics, user activity management, and downloadable reporting.
+- AI image analysis is based on visible image characteristics. It cannot directly measure soil pH, moisture, NPK, salinity, or organic carbon from a normal photograph.
+- Soil pH and moisture values displayed for a location come from the included dataset. They are not live measurements of the uploaded sample.
+- Crop suitability scores are indicative screening results, not guaranteed predictions of crop performance.
+- The current dataset does not provide the historical crop-yield records required for validated yield forecasting.
+- AI-generated observations may sometimes be inaccurate.
+- For actual farming decisions, users should consider laboratory soil testing and advice from agricultural experts.
 
-Developed as an academic Problem-Based Learning (PBL) project, AI Crop Analyze Platform provides practical experience in full-stack development, Python backend engineering, AI API integration, image processing, and database-driven application development.
+---
 
-**AgriVision AI – Smarter Soil. Clearer Decisions.**
+## 16. Future Improvements
+
+There is scope to improve the application further.
+
+Some possible additions include:
+
+- Adding more verified regional soil datasets.
+- Improving crop suitability screening.
+- Integrating live weather information.
+- Adding more detailed soil nutrient information.
+- Improving AI-based soil image analysis.
+- Supporting additional regional languages.
+- Adding more agricultural analytics.
+- Improving deployment and application security.
+
+---
+
+## 17. Conclusion
+
+AI Crop Analyze Platform was developed as a practical PBL project to explore how web development, database management, image processing, and AI integration can be used in agriculture.
+
+Through AgriVision AI, users can search regional soil information, upload soil images, view AI-generated observations, explore agricultural data, and generate soil reports.
+
+Working on this project also provided practical experience with frontend development, Python, Flask, SQLite, API integration, and dataset management.
+
+The project represents our attempt to build a useful agricultural application while applying the technical concepts learned during our academic coursework.
+
+---
+
+**Project:** AI Crop Analyze Platform  
+**Application:** AgriVision AI  
+**Developed as:** College PBL Project

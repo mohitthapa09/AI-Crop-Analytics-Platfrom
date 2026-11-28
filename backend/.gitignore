@@ -1,9 +1,0 @@
-venv/
-__pycache__/
-*.pyc
-.env
-database/*.db
-backend/uploads/*
-!backend/uploads/.gitkeep
-data/*.xlsx
-.DS_Store
