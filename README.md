@@ -4,22 +4,24 @@
 
 AgriVision AI is a web application developed as part of our college Problem-Based Learning (PBL) project.
 
-The idea behind this project was to build a platform where users can explore soil information, upload soil sample images for AI-assisted analysis, and access useful agricultural information in one place.
+The aim of this project is to make soil-related information easier to access and understand. The platform allows users to explore regional soil information, upload soil sample images for AI-assisted analysis, and access useful agricultural information in one place.
 
-The application uses a soil dataset covering different locations across India. It also includes image processing, AI integration, data visualization, and a database to manage soil information and user activities.
+The application combines an India-focused soil dataset, image processing, AI integration, data visualization, and database management to provide an interactive agricultural information platform.
 
 ---
 
 ## Live Demo
 
-**You can view the live application here:** - 
+**Explore the live application:**
+
+https://ai-crop-analytics-platfrom.vercel.app/
 
 ---
 
 ## Table of Contents
 
 1. [Project Overview](#1-project-overview)
-2. [Project Team & Contributors](#2-project-team--contributors)
+2. [Project Team and Contributors](#2-project-team-and-contributors)
 3. [Project Objectives](#3-project-objectives)
 4. [Features](#4-features)
 5. [How It Works](#5-how-it-works)
@@ -27,7 +29,7 @@ The application uses a soil dataset covering different locations across India. I
 7. [AI and Image Processing](#7-ai-and-image-processing)
 8. [Soil Intelligence Report](#8-soil-intelligence-report)
 9. [Database and Dataset](#9-database-and-dataset)
-10. [Project Structure](#10-project-structure)
+10. [Public Repository Structure](#10-public-repository-structure)
 11. [Installation and Setup](#11-installation-and-setup)
 12. [Environment Configuration](#12-environment-configuration)
 13. [Running the Application](#13-running-the-application)
@@ -40,34 +42,30 @@ The application uses a soil dataset covering different locations across India. I
 
 ## 1. Project Overview
 
-**Project Name:** AI Crop Analyze Platform
-
-**Application Name:** AgriVision AI
-
+**Project Name:** AI Crop Analyze Platform  
+**Application Name:** AgriVision AI  
 **Project Category:** Problem-Based Learning (PBL)
 
-AgriVision AI was developed to make soil-related information easier to access and understand.
+AgriVision AI is designed to make soil-related information easier to explore and understand.
 
-Users can search for soil information based on their location, upload soil images, view AI-generated observations, and explore agricultural data through an interactive dashboard.
+Users can search for soil information based on location, upload soil sample images, view AI-generated observations, and explore agricultural data through an interactive dashboard.
 
 The application also includes a Soil Intelligence section that brings together image observations and information from the regional soil dataset.
 
-Some of the main parts of the project include:
+### Main Application Capabilities
 
-- Searching soil information by state, city, crop, and soil type.
-- Uploading soil images for AI-assisted analysis.
-- Viewing regional soil information, including pH and moisture values.
-- Exploring crop references and indicative crop suitability.
-- Viewing soil-related analytics and charts.
-- Saving previous searches and soil scans.
-- Generating soil reports in PDF format.
-- Creating agricultural product listings.
-
-The project uses Python and Flask for the backend, HTML, CSS, and JavaScript for the frontend, and SQLite to store application data.
+- Search soil information by state, city, crop, and soil type.
+- Upload soil images for AI-assisted analysis.
+- View regional soil information, including pH and moisture values.
+- Explore crop references and indicative crop suitability.
+- View soil-related analytics and charts.
+- Save previous searches and soil scans.
+- Generate soil reports in PDF format.
+- Create agricultural product listings.
 
 ---
 
-## 2. Project Team & Contributors
+## 2. Project Team and Contributors
 
 This project was developed by two active contributors, with responsibilities divided across frontend development, database management, and backend development.
 
@@ -76,11 +74,9 @@ This project was developed by two active contributors, with responsibilities div
 | Mohit Thapa | Frontend Developer & Database Management | [GitHub](https://github.com/mohitthapa09) | [LinkedIn](https://www.linkedin.com/in/mohit-thapa-5a666a377/) |
 | Bhumika Bisht | Backend Developer | [GitHub](https://github.com/bhumikabisht00) | [LinkedIn](https://www.linkedin.com/in/bhumika-bisht-174506377/) |
 
-### Team Responsibilities
+### Mohit Thapa – Frontend Developer & Database Management
 
-**Mohit Thapa – Frontend Developer & Database Management**
-
-Main responsibilities:
+**Main responsibilities:**
 
 - Designed and developed the frontend of AgriVision AI.
 - Created web pages using HTML5 and CSS3.
@@ -88,14 +84,14 @@ Main responsibilities:
 - Worked on the dashboard, navigation, and overall user interface.
 - Developed the soil search, image scanning, analytics, history, and report interfaces.
 - Connected frontend pages with backend API services.
-- Worked on the SQLite database and its integration with the application.
+- Worked on database management and integration.
 - Managed and organized the India Soil Dataset.
-- Worked on importing and storing soil records in the database.
+- Worked on importing and storing soil records.
 - Handled the presentation and retrieval of dataset information across different application sections.
 
-**Bhumika Bisht – Backend Developer**
+### Bhumika Bisht – Backend Developer
 
-Main responsibilities:
+**Main responsibilities:**
 
 - Worked on backend development using Python and Flask.
 - Developed backend functionality for the application.
@@ -109,9 +105,9 @@ Main responsibilities:
 
 ## 3. Project Objectives
 
-The main purpose of this project was to create a working agricultural application that brings soil information and AI-based image analysis together.
+The main purpose of this project was to create an agricultural application that brings soil information and AI-based image analysis together.
 
-The objectives were to:
+The main objectives are:
 
 - Make regional soil information easier to search.
 - Allow users to upload soil sample images.
@@ -156,7 +152,7 @@ It displays details such as:
 
 Users can search the included soil dataset using different filters.
 
-Available filters include:
+**Available filters:**
 
 - State or Union Territory.
 - City.
@@ -178,14 +174,14 @@ Search activity is also saved in the user's history.
 
 Users can upload a soil sample image to receive AI-assisted visual observations.
 
-Supported formats:
+**Supported formats:**
 
 - JPG
 - JPEG
 - PNG
 - WEBP
 
-Maximum upload size: 8 MB.
+**Maximum upload size:** 8 MB.
 
 The application checks the uploaded image and processes it before sending it to the configured OpenRouter vision model.
 
@@ -308,7 +304,7 @@ The image is sent to the configured OpenRouter vision model. The model returns i
 
 **Step 6 – View Soil Information**
 
-The application retrieves regional soil information from the SQLite database when location details are available.
+The application retrieves regional soil information from the configured database when location details are available.
 
 **Step 7 – Generate the Report**
 
@@ -322,7 +318,7 @@ The scan and its associated information are stored in the database. Users can vi
 
 ## 6. Technologies Used
 
-The project uses the following technologies:
+The project uses the following technologies.
 
 ### Frontend
 
@@ -340,9 +336,17 @@ The project uses the following technologies:
 | Python | Backend programming |
 | Flask | Web application and API development |
 | Flask-CORS | Cross-origin request configuration |
-| SQLite | Database management |
-| Python-dotenv | Environment configuration |
 | Requests | API communication |
+| Python-dotenv | Environment configuration |
+
+### Database and Hosting
+
+| Technology | Usage |
+|---|---|
+| SQLite | Database used during initial local development |
+| PostgreSQL | Database engine used by the live application |
+| Neon | Cloud platform hosting the production PostgreSQL database |
+| Vercel | Application deployment and hosting |
 
 ### AI and Image Processing
 
@@ -362,7 +366,6 @@ The project uses the following technologies:
 | Excel (XLSX) | Soil dataset storage |
 | OpenPyXL | Excel file operations |
 | ReportLab | Generating PDF reports |
-| SQLite | Storing application information |
 
 ---
 
@@ -420,21 +423,38 @@ A downloadable PDF version is available.
 
 ## 9. Database and Dataset
 
-The application uses SQLite to store user accounts, soil information, scan records, search history, and analysis results.
+AgriVision AI has used two database technologies during its development and deployment.
 
-### Database Location
+### Database Development and Migration
 
-`database/agrivision.db`
+**SQLite – Initial Development**
 
-### Main Database Tables
+During the initial development phase, SQLite was used for local database management. It provided a simple way to store and manage application information during development.
 
-| Table | Purpose |
+**Neon PostgreSQL – Live Application**
+
+For live deployment, the application was migrated to PostgreSQL hosted on Neon.
+
+The deployed application connects to the Neon database through the `DATABASE_URL` environment variable. This allows the live website to access its production data through a cloud-hosted database instead of depending on a local SQLite database file.
+
+### Database Technologies
+
+| Technology | Purpose |
 |---|---|
-| users | User account information |
-| soil_data | Regional soil records |
-| soil_scans | Uploaded soil scan records |
-| search_history | Previous search activities |
-| analysis_results | AI observations and associated results |
+| SQLite | Used during initial local development |
+| PostgreSQL | Database engine used by the live application |
+| Neon | Cloud platform hosting the production database |
+
+### Main Application Data
+
+The application manages information such as:
+
+- User accounts.
+- Regional soil records.
+- Soil scan records.
+- Search history.
+- AI analysis results.
+- Application-related information.
 
 ### India Soil Dataset
 
@@ -442,7 +462,7 @@ The project includes an Excel workbook:
 
 `data/India_Soil_Dataset.xlsx`
 
-The workbook contains a sheet named `Soil Data`, which is used by the dataset import script.
+The workbook contains a sheet named `Soil Data`, which is used by the dataset import process.
 
 The included dataset version contains:
 
@@ -452,25 +472,21 @@ The included dataset version contains:
 | States and Union Territories | 36 |
 | Soil types | 8 |
 
-These figures describe the dataset included with the project.
+These figures describe the dataset version used for this project.
 
-The data is imported into SQLite using:
+The dataset records have been imported into the production Neon PostgreSQL database.
 
-`python scripts/import_dataset.py`
+### Database Security
 
-### Database Backup
+Production database credentials are maintained through environment variables and are not included in the public repository.
 
-The backend also includes a backup system that creates SQLite snapshots and Excel exports after supported database changes.
-
-The generated files are stored in:
-
-`backend/backup/`
-
-These files can contain private user and application information, so they should not be shared publicly.
+Local database files, user uploads, and generated database backups are excluded from the public Git repository.
 
 ---
 
-## 10. Project Structure
+## 10. Public Repository Structure
+
+The following structure represents the main application source files intended for the public GitHub repository. Private environment files, local databases, user uploads, generated backups, and installed packages are excluded.
 
 ```text
 AI-Crop-Analytics-Platfrom/
@@ -478,14 +494,21 @@ AI-Crop-Analytics-Platfrom/
 ├── README.md
 ├── .gitignore
 ├── .env.example
+├── .python-version
+├── package.json
+├── package-lock.json
+├── requirements.txt
+├── pyproject.toml
+├── vercel.json
 │
 ├── backend/
+│   ├── .env.example
 │   ├── app.py
 │   ├── config.py
 │   ├── database.py
 │   ├── models.py
+│   ├── performance_test.py
 │   ├── utils.py
-│   ├── requirements.txt
 │   │
 │   ├── routes/
 │   │   ├── analytics.py
@@ -496,25 +519,19 @@ AI-Crop-Analytics-Platfrom/
 │   │   ├── soil.py
 │   │   └── user.py
 │   │
-│   ├── services/
-│   │   ├── ai_service.py
-│   │   ├── backup_service.py
-│   │   ├── blur_detection.py
-│   │   ├── blur_service.py
-│   │   ├── image_enhancement.py
-│   │   ├── intelligence_service.py
-│   │   └── soil_service.py
-│   │
-│   ├── uploads/
-│   └── backup/
+│   └── services/
+│       ├── ai_service.py
+│       ├── backup_service.py
+│       ├── blur_detection.py
+│       ├── blur_service.py
+│       ├── image_enhancement.py
+│       ├── intelligence_service.py
+│       └── soil_service.py
 │
 ├── data/
 │   ├── India_Soil_Dataset.xlsx
 │   ├── DATASET_STATUS.txt
 │   └── README.txt
-│
-├── database/
-│   └── agrivision.db
 │
 ├── frontend/
 │   ├── css/
@@ -535,8 +552,54 @@ AI-Crop-Analytics-Platfrom/
 │   └── yield-projection.html
 │
 └── scripts/
-    └── import_dataset.py
+    ├── import_dataset.py
+    └── import_soil_to_neon.py
 ```
+
+### Folder and File Explanation
+
+| Folder / File | Description |
+|---|---|
+| `README.md` | Project documentation, features, and setup instructions |
+| `.gitignore` | Specifies files and folders that Git should ignore |
+| `.env.example` | Example environment configuration |
+| `.python-version` | Python version configuration |
+| `requirements.txt` | Python package dependencies |
+| `package.json` | Node.js project configuration |
+| `package-lock.json` | Node.js dependency lock file |
+| `pyproject.toml` | Python project and tooling configuration |
+| `vercel.json` | Vercel deployment configuration |
+| `backend/` | Contains the Flask backend application |
+| `backend/app.py` | Main application entry point |
+| `backend/config.py` | Application configuration |
+| `backend/database.py` | Database connection and database operations |
+| `backend/models.py` | Database models and data structures |
+| `backend/routes/` | API endpoints for authentication, soil search, scanning, analytics, reports, and user operations |
+| `backend/services/` | Application services for AI analysis, image processing, soil information, and reporting |
+| `backend/utils.py` | Shared backend utility functions |
+| `backend/performance_test.py` | Backend performance testing utility |
+| `data/` | Contains the soil dataset and related documentation |
+| `frontend/` | Contains website pages and frontend assets |
+| `frontend/css/` | Stylesheets for the website |
+| `frontend/js/` | JavaScript files for frontend interactions and API communication |
+| `scripts/` | Contains scripts for importing and managing soil dataset information |
+| `scripts/import_dataset.py` | Dataset import script used during the initial development workflow |
+| `scripts/import_soil_to_neon.py` | Script for importing soil records into the Neon PostgreSQL database |
+
+### Files Excluded from the Public Repository
+
+The following files and folders are kept outside the public repository:
+
+- `.env`, `.env.local`, and `backend/.env` – private environment configuration and credentials.
+- `*.db`, `*.sqlite`, and `*.sqlite3` – local database files.
+- `backend/uploads/` – user-uploaded files.
+- `backend/backup/` – generated database and Excel backups.
+- `.venv/` and `venv/` – Python virtual environments.
+- `node_modules/` – installed Node.js packages.
+- `__pycache__/` – Python cache files.
+- `.vercel/` – local Vercel configuration.
+
+The `.gitignore` file helps prevent these files from being added to Git.
 
 ---
 
@@ -546,10 +609,11 @@ Follow these steps to run the project on your local computer.
 
 ### Requirements
 
-- Python 3.x
-- Git
-- A web browser
-- Internet connection for AI image analysis
+- Python 3.x compatible with the project dependencies.
+- Git.
+- Node.js and npm, if required by the frontend tooling.
+- A web browser.
+- Internet connection for AI image analysis and access to the configured Neon database.
 
 ### Step 1 – Clone the Repository
 
@@ -575,17 +639,21 @@ Activate it in Windows PowerShell:
 .\.venv\Scripts\Activate.ps1
 ```
 
-### Step 4 – Install Dependencies
+### Step 4 – Install Python Dependencies
+
+Upgrade pip:
 
 ```bash
 python -m pip install --upgrade pip
 ```
 
+Install the project dependencies:
+
 ```bash
-pip install -r backend\requirements.txt
+pip install -r requirements.txt
 ```
 
-### Step 5 – Configure the Environment File
+### Step 5 – Configure Environment Variables
 
 Copy the backend environment example:
 
@@ -593,17 +661,15 @@ Copy the backend environment example:
 Copy-Item backend\.env.example backend\.env
 ```
 
-Open `backend/.env` and add your configuration.
+Open `backend/.env` and configure the required environment variables.
 
-### Step 6 – Import the Soil Dataset
+Use your own credentials. Never publish actual API keys or database connection strings.
 
-Run the following command from the project root:
+### Step 6 – Configure Neon PostgreSQL
 
-```bash
-python scripts\import_dataset.py
-```
+To connect your local application to the production database, configure the `DATABASE_URL` with your Neon PostgreSQL connection string.
 
-This imports the Excel dataset into the SQLite database.
+Keep this connection string private.
 
 ### Step 7 – Start the Application
 
@@ -627,7 +693,7 @@ Register an account or log in to use AgriVision AI.
 
 The backend uses environment variables for application configuration and AI integration.
 
-Example `backend/.env` configuration:
+### Example `backend/.env` Configuration
 
 ```env
 SECRET_KEY=your_long_random_secret_key
@@ -638,9 +704,9 @@ OPENROUTER_MODEL=openai/gpt-4o-mini
 
 MIN_SOIL_CONFIDENCE=0.60
 
-DATABASE_URL=
+DATABASE_URL=your_neon_postgresql_connection_string
 
-CORS_ORIGINS=*
+CORS_ORIGINS=your_allowed_frontend_origin
 
 FLASK_DEBUG=0
 ```
@@ -649,17 +715,17 @@ FLASK_DEBUG=0
 
 | Variable | Purpose |
 |---|---|
-| SECRET_KEY | Flask session security |
-| OPENROUTER_API_KEY | OpenRouter API authentication |
-| OPENROUTER_MODEL | AI model configuration |
-| MIN_SOIL_CONFIDENCE | Minimum image classification confidence |
-| DATABASE_URL | Optional database path |
-| CORS_ORIGINS | Allowed cross-origin origins |
-| FLASK_DEBUG | Flask debug setting |
+| `SECRET_KEY` | Flask session security |
+| `OPENROUTER_API_KEY` | OpenRouter API authentication |
+| `OPENROUTER_MODEL` | AI model configuration |
+| `MIN_SOIL_CONFIDENCE` | Minimum image classification confidence |
+| `DATABASE_URL` | Neon PostgreSQL connection string |
+| `CORS_ORIGINS` | Allowed cross-origin origins |
+| `FLASK_DEBUG` | Flask debug setting |
 
 Use a vision-capable model for image analysis.
 
-The actual `.env` file contains private configuration and should never be uploaded to a public GitHub repository.
+The actual `.env` file contains private configuration and should never be uploaded to a public GitHub repository. Only example configuration files containing placeholder values should be shared.
 
 ---
 
@@ -668,12 +734,14 @@ The actual `.env` file contains private configuration and should never be upload
 After installing the dependencies and configuring the environment:
 
 1. Activate the Python virtual environment.
-2. Make sure the soil dataset is available.
-3. Run the dataset import script if needed.
+2. Configure the required environment variables.
+3. Ensure the application can connect to the configured database.
 4. Start the Flask application.
 5. Open `http://127.0.0.1:5000/login` in your browser.
 
-The Flask server handles both the frontend pages and backend API requests.
+The Flask server handles the frontend pages and backend API requests.
+
+The live application uses Neon PostgreSQL as its production database.
 
 ---
 
@@ -713,7 +781,7 @@ Most user-specific endpoints require an authenticated session.
 There are a few things to keep in mind when using the application:
 
 - AI image analysis is based on visible image characteristics. It cannot directly measure soil pH, moisture, NPK, salinity, or organic carbon from a normal photograph.
-- Soil pH and moisture values displayed for a location come from the included dataset. They are not live measurements of the uploaded sample.
+- Soil pH and moisture values displayed for a location come from the available dataset. They are not live measurements of the uploaded sample.
 - Crop suitability scores are indicative screening results, not guaranteed predictions of crop performance.
 - The current dataset does not provide the historical crop-yield records required for validated yield forecasting.
 - AI-generated observations may sometimes be inaccurate.
@@ -744,7 +812,7 @@ AI Crop Analyze Platform was developed as a practical PBL project to explore how
 
 Through AgriVision AI, users can search regional soil information, upload soil images, view AI-generated observations, explore agricultural data, and generate soil reports.
 
-Working on this project also provided practical experience with frontend development, Python, Flask, SQLite, API integration, and dataset management.
+The project also provided practical experience with frontend development, Python, Flask, SQLite, PostgreSQL, Neon, API integration, and dataset management.
 
 The project represents our attempt to build a useful agricultural application while applying the technical concepts learned during our academic coursework.
 
@@ -752,4 +820,4 @@ The project represents our attempt to build a useful agricultural application wh
 
 **Project:** AI Crop Analyze Platform  
 **Application:** AgriVision AI  
-**Developed as:** College PBL Project
+**Developed as:** College Problem-Based Learning (PBL) Project
