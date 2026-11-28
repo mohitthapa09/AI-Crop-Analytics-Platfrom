@@ -1,3 +1,20 @@
 
+[project]
+name = "agrivision-ai"
+version = "1.0.0"
+description = "AI Crop Analyze Platform - AgriVision AI"
+requires-python = ">=3.12"
+dependencies = [
+    "flask>=3.0",
+    "flask-cors>=4.0",
+    "python-dotenv>=1.0",
+    "requests>=2.31",
+    "pandas>=2.0",
+    "openpyxl>=3.1",
+    "opencv-python-headless>=4.8",
+    "numpy>=1.24",
+    "reportlab>=4.0"
+]
+
 [tool.vercel]
 entrypoint = "backend.app:app"
